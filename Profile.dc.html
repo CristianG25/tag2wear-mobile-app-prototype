@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Profile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;padding:0;overflow:hidden;width:660px;height:1000px}
+a{color:#EE2448}a:hover{color:#C8143A}
+.enter-slide{animation:enterSlide .5s cubic-bezier(.2,.75,.2,1) both}
+.enter-fade{animation:enterFade .6s ease-out both}
+.enter-slide > *{animation:enterItem .55s cubic-bezier(.2,.75,.2,1) both}
+.enter-slide > *:nth-child(2){animation-delay:.04s}.enter-slide > *:nth-child(3){animation-delay:.08s}.enter-slide > *:nth-child(4){animation-delay:.12s}.enter-slide > *:nth-child(5){animation-delay:.16s}.enter-slide > *:nth-child(6){animation-delay:.2s}.enter-slide > *:nth-child(7){animation-delay:.24s}.enter-slide > *:nth-child(n+8){animation-delay:.28s}
+@keyframes enterSlide{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}
+@keyframes enterFade{from{opacity:0}to{opacity:1}}
+@keyframes enterItem{from{opacity:0}to{opacity:1}}
+.navload{position:absolute;inset:0;background:rgba(248,244,238,.55);display:flex;align-items:center;justify-content:center;animation:navIn .2s ease-out both;z-index:5}
+.spin{width:44px;height:44px;border-radius:50%;background:conic-gradient(from 0deg,rgba(241,40,168,0) 0deg,#F128A8 140deg,#EE2448 360deg);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));animation:spin360 .8s linear infinite}
+@keyframes spin360{to{transform:rotate(360deg)}}
+@keyframes navIn{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.enter-slide,.enter-fade,.enter-slide > *{animation:none}.spin{animation-duration:2s}}
+.tabbar{position:absolute;left:0;top:748px;width:390px;height:96px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:start;padding-top:26px;box-sizing:border-box}
+.tbg{position:absolute;left:0;top:0;filter:drop-shadow(0 -5px 14px rgba(40,25,10,.17))}
+.tab{position:relative;border:0;background:transparent;font:inherit;display:flex;flex-direction:column;align-items:center;gap:3px;color:#6B6B73;font-size:10.5px;white-space:nowrap;text-decoration:none;cursor:pointer;padding:0}
+.tab.on{color:#1F1F1F;font-weight:600}.tab:hover{color:#1F1F1F}
+.tab.on::after{content:"";position:absolute;top:44px;width:44px;height:3px;border-radius:2px;background:#EE2448}
+.tab.add .plus{width:40px;height:40px;margin-top:-16px;border-radius:20px;background:linear-gradient(135deg,#F128A8,#EE2448);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(238,36,72,.35);transition:transform .2s}
+.tab.add:hover .plus{transform:scale(1.07)}
+.homebar{position:absolute;left:128px;bottom:8px;width:134px;height:5px;border-radius:3px;background:#1A1A1A}
+.tab:focus-visible{outline:2px solid #EE2448;outline-offset:2px;border-radius:8px}
+.strip{position:absolute;left:24px;top:120px;width:342px;height:62px;border-radius:18px;background:#FFFFFF;box-shadow:0 2px 10px rgba(80,60,30,.07);display:flex;align-items:center;padding:0 16px;box-sizing:border-box;gap:10px}
+.strip p,.strip>span{white-space:nowrap}
+.btnP{height:48px;border:0;border-radius:24px;background:linear-gradient(90deg,#F128A8,#EE2448);color:#FFFFFF;font:inherit;font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 8px 20px rgba(238,36,72,.28);transition:transform .2s,box-shadow .2s}
+.btnP:hover{transform:translateY(-1px);box-shadow:0 0 18px 3px rgba(241,40,168,.4),0 10px 24px rgba(238,36,72,.35)}
+.btnS{height:48px;border-radius:24px;border:1.5px solid #E5DCCF;background:#FFFFFF;color:#1F1F1F;font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:border-color .2s,background .2s}
+.btnS:hover{border-color:#CDBFAC;background:#FFFDFA}
+.btnP:focus-visible,.btnS:focus-visible,.icb:focus-visible{outline:3px solid #EE2448;outline-offset:3px}
+.icb{width:44px;height:44px;border-radius:22px;border:0;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12);color:#1F1F1F}
+.icb:hover{background:#FFFFFF}
+.toast{position:absolute;left:50%;top:694px;transform:translateX(-50%);background:#1A1A1A;color:#FFFFFF;font-size:13.5px;font-weight:500;padding:10px 16px;border-radius:22px;white-space:nowrap;display:flex;align-items:center;gap:8px;animation:toastIn .3s ease-out both;z-index:4}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+.tabbar{position:absolute;left:0;top:748px;width:390px;height:96px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:start;padding-top:26px;box-sizing:border-box}
+.tbg{position:absolute;left:0;top:0;filter:drop-shadow(0 -5px 14px rgba(40,25,10,.17))}
+.tab{position:relative;border:0;background:transparent;font:inherit;display:flex;flex-direction:column;align-items:center;gap:3px;color:#6B6B73;font-size:10.5px;white-space:nowrap;text-decoration:none;cursor:pointer;padding:0}
+.tab.on{color:#1F1F1F;font-weight:600}.tab:hover{color:#1F1F1F}
+.tab.on::after{content:"";position:absolute;top:44px;width:44px;height:3px;border-radius:2px;background:#EE2448}
+.tab.add .plus{width:40px;height:40px;margin-top:-16px;border-radius:20px;background:linear-gradient(135deg,#F128A8,#EE2448);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(238,36,72,.35);transition:transform .2s}
+.tab.add:hover .plus{transform:scale(1.07)}
+.homebar{position:absolute;left:128px;bottom:8px;width:134px;height:5px;border-radius:3px;background:#1A1A1A}
+.tab:focus-visible{outline:2px solid #EE2448;outline-offset:2px;border-radius:8px}
+.strip{position:absolute;left:24px;top:120px;width:342px;height:62px;border-radius:18px;background:#FFFFFF;box-shadow:0 2px 10px rgba(80,60,30,.07);display:flex;align-items:center;padding:0 16px;box-sizing:border-box;gap:10px}
+.strip p,.strip>span{white-space:nowrap}
+.btnP{height:48px;border:0;border-radius:24px;background:linear-gradient(90deg,#F128A8,#EE2448);color:#FFFFFF;font:inherit;font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 8px 20px rgba(238,36,72,.28);transition:transform .2s,box-shadow .2s}
+.btnP:hover{transform:translateY(-1px);box-shadow:0 0 18px 3px rgba(241,40,168,.4),0 10px 24px rgba(238,36,72,.35)}
+.btnS{height:48px;border-radius:24px;border:1.5px solid #E5DCCF;background:#FFFFFF;color:#1F1F1F;font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:border-color .2s,background .2s}
+.btnS:hover{border-color:#CDBFAC;background:#FFFDFA}
+.btnP:focus-visible,.btnS:focus-visible,.icb:focus-visible{outline:3px solid #EE2448;outline-offset:3px}
+.icb{width:44px;height:44px;border-radius:22px;border:0;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12);color:#1F1F1F}
+.icb:hover{background:#FFFFFF}
+.toast{position:absolute;left:50%;top:694px;transform:translateX(-50%);background:#1A1A1A;color:#FFFFFF;font-size:13.5px;font-weight:500;padding:10px 16px;border-radius:22px;white-space:nowrap;display:flex;align-items:center;gap:8px;animation:toastIn .3s ease-out both;z-index:4}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+.hb{position:absolute;top:58px;width:44px;height:44px;border-radius:22px;border:0;background:#FFFFFF;box-shadow:0 2px 8px rgba(80,60,30,.10);display:flex;align-items:center;justify-content:center;color:#1F1F1F;cursor:pointer}
+.hb:focus-visible{outline:3px solid #EE2448;outline-offset:2px}
+.pscroll{position:absolute;left:0;top:112px;width:390px;height:732px;overflow-y:auto;padding:0 24px 144px;box-sizing:border-box;scrollbar-width:none}.pscroll::-webkit-scrollbar{display:none}
+.pcard{position:relative;border-radius:0 0 26px 26px;background:#FFFFFF;box-shadow:0 6px 20px rgba(80,60,30,.10)}
+.ptop{position:absolute;left:0;top:112px;width:390px;z-index:4;padding:58px 24px 0;box-sizing:border-box;background:#FBF9F6;transition:padding .4s cubic-bezier(.3,.7,.3,1)}
+.ptop.mini{padding:10px 24px 0}
+.phead{position:relative;height:164px;border-radius:26px 26px 0 0;box-shadow:0 6px 20px rgba(80,60,30,.10);background:linear-gradient(180deg,#EE2448 0%,#F128A8 100%);color:#FFFFFF;transition:height .4s cubic-bezier(.3,.7,.3,1),border-radius .4s ease}
+.mini .phead{height:76px}
+.pav{position:absolute;left:115px;top:-50px;width:112px;height:112px;box-sizing:content-box;border-radius:50%;border:5px solid #FFFFFF;box-shadow:0 6px 16px rgba(0,0,0,.15);background:#FFFFFF;margin-left:-5px;transition:all .4s cubic-bezier(.3,.7,.3,1)}
+.mini .pav{left:15px;top:12px;width:46px;height:46px;border-width:3px;margin-left:0;box-shadow:0 3px 8px rgba(0,0,0,.12)}
+.pav img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center 25%;display:block}
+.pedit{position:absolute;right:-2px;bottom:2px;width:32px;height:32px;border-radius:16px;border:2px solid #FFFFFF;background:#1A1A1A;color:#FFFFFF;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:opacity .25s ease,transform .3s ease}
+.mini .pedit{opacity:0;transform:scale(.4);pointer-events:none}
+.pedit:focus-visible{outline:2px solid #EE2448;outline-offset:2px}
+.pname{position:absolute;left:171px;top:76px;margin:0;font-size:21px;font-weight:600;white-space:nowrap;transform:translateX(-50%);transition:all .4s cubic-bezier(.3,.7,.3,1)}
+.mini .pname{left:78px;top:14px;font-size:17px;transform:none}
+.pstats{position:absolute;left:171px;top:116px;margin:0;font-size:13px;display:flex;align-items:center;gap:6px;opacity:.95;white-space:nowrap;transform:translateX(-50%);transition:all .4s cubic-bezier(.3,.7,.3,1)}.pstats b{font-weight:700}
+.mini .pstats{left:78px;top:40px;font-size:12px;transform:none}
+.mini .psep{height:12px;margin:0 4px}
+@media (prefers-reduced-motion: reduce){.ptop,.phead,.pav,.pedit,.pname,.pstats,.psep{transition:none}}
+.psep{width:1px;height:18px;background:rgba(255,255,255,.6);margin:0 8px;transition:all .4s ease}
+.pbody{padding:8px 20px 10px}
+.pr{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid #F1EBE2}.pr:last-child{border-bottom:0}
+.pri{width:40px;height:40px;flex:none;border-radius:12px;background:#FFF0F5;color:#EE2448;display:flex;align-items:center;justify-content:center}
+.prk{margin:0;font-size:10.5px;font-weight:600;letter-spacing:.6px;color:#6B6B73}.prv{margin:2px 0 0;font-size:14.5px;font-weight:600;line-height:1.35;color:#1F1F1F}
+.pch{display:inline-block;flex:none;border:0;background:transparent;font-family:inherit;font-size:12.5px;font-weight:600;line-height:1.2;color:#1F1F1F;cursor:pointer;text-decoration:none;padding:6px;transition:opacity .2s}.pch:hover{opacity:.5}.pch:visited{color:#1F1F1F}
+.pout{width:100%;height:50px;margin-top:18px;border-radius:25px;border:1.5px solid #E5DCCF;background:#FFFFFF;font:inherit;font-size:15px;font-weight:600;color:#1F1F1F;cursor:pointer}.pout:hover{border-color:#CDBFAC}
+.pch:focus-visible,.pout:focus-visible{outline:2px solid #EE2448;outline-offset:2px}
+.tabbar{z-index:5}
+.scrim2{position:absolute;left:0;top:0;width:390px;height:844px;background:rgba(20,16,12,.38);z-index:20;animation:scIn .25s ease both}
+.sheet{position:absolute;left:0;bottom:-40px;width:390px;padding:16px 26px 80px;box-sizing:border-box;background:#FFFFFF;border-radius:28px 28px 0 0;z-index:21;box-shadow:0 -8px 30px rgba(0,0,0,.15);animation:shUp .52s cubic-bezier(.22,1.25,.36,1) both}
+.sheet.out{animation:shDown .26s cubic-bezier(.4,0,1,1) both}.scrim2.out{animation:scOut .26s ease both}
+@keyframes scIn{from{opacity:0}to{opacity:1}}@keyframes scOut{from{opacity:1}to{opacity:0}}
+@keyframes shUp{from{transform:translateY(100%)}to{transform:none}}@keyframes shDown{from{transform:none}to{transform:translateY(100%)}}
+.sheet .act,.sheet .sht{animation:itIn .4s cubic-bezier(.3,.7,.3,1) both}
+.sheet .sht{animation-delay:.08s}.sheet .act:nth-of-type(2){animation-delay:.11s}.sheet .act:nth-of-type(3){animation-delay:.14s}.sheet .act:nth-of-type(4){animation-delay:.17s}.sheet .act:nth-of-type(5){animation-delay:.2s}.sheet .act:nth-of-type(6){animation-delay:.23s}.sheet .act:nth-of-type(7){animation-delay:.26s}
+.sheet.out .act,.sheet.out .sht{animation:none}
+@keyframes itIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.grab{display:block;width:40px;height:5px;border-radius:3px;background:#E2DAD0;margin:0 auto 10px}
+.shx{position:absolute;z-index:3;left:18px;top:24px;width:40px;height:40px;border:0;background:transparent;border-radius:20px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#1F1F1F}
+.shx:hover{background:#FFF0F5}.shx:focus-visible{outline:2px solid #EE2448}
+.sht{pointer-events:none;margin:6px 0 14px;text-align:center;font-size:18px;font-weight:600;color:#1F1F1F}
+.sht{margin:0 0 10px;line-height:40px;height:40px}.shx{top:31px}
+.l1,.l2{position:relative}.l1 .shx,.l2 .shx{left:-8px;top:0}
+.l2{animation:l2In .34s cubic-bezier(.3,.7,.3,1) both}.l1.back{animation:l1In .34s cubic-bezier(.3,.7,.3,1) both}.l1.back .act,.l1.back .sht{animation:none}
+@keyframes l2In{from{opacity:0;transform:translateX(48px)}to{opacity:1;transform:none}}@keyframes l1In{from{opacity:0;transform:translateX(-48px)}to{opacity:1;transform:none}}
+.wproto{margin-top:4px;padding:22px 20px;border-radius:18px;background:#F3F1EE;border:1px solid #E6E1DA;text-align:center}
+.wpi{display:inline-flex;color:#1F1F1F}.wpt{margin:8px 0 4px;font-size:15px;font-weight:600;color:#1F1F1F}.wpd{margin:0;font-size:13px;line-height:1.5;color:#3A3A3F}
+.act{display:flex;align-items:center;gap:16px;width:calc(100% + 36px);margin:0 -18px;height:54px;padding:0 28px;border:0;border-radius:14px;background:transparent;font:inherit;font-size:15.5px;color:#1F1F1F;cursor:pointer;text-align:left}
+.act:hover{background:#FFF0F5}.act:focus-visible{outline:2px solid #EE2448;outline-offset:-2px}
+.act.del{color:#EE2448}
+a.act{text-decoration:none;box-sizing:border-box}
+</style>
+</helmet>
+<div style="width: 660px; height: 1000px; position: relative; overflow: hidden; background: #F2F2F3; font-family: Poppins, system-ui, sans-serif">
+<div style="position: absolute; left: 117px; top: 48px; width: 426px; height: 880px">
+<div aria-hidden="true" style="position: absolute; left: -52px; top: 862px; width: 530px; height: 22px; background: radial-gradient(ellipse at 50% 40%, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.42) 30%, rgba(0,0,0,0.15) 55%, rgba(0,0,0,0) 72%); filter: blur(3px)"></div>
+<div aria-hidden="true" style="position: absolute; left: 0px; top: 168px; width: 6px; height: 32px; border-radius: 3px; background: linear-gradient(90deg, #A9A9AE, #E4E4E7 60%, #BDBDC2)"></div>
+<div aria-hidden="true" style="position: absolute; left: 0px; top: 226px; width: 6px; height: 62px; border-radius: 3px; background: linear-gradient(90deg, #A9A9AE, #E4E4E7 60%, #BDBDC2)"></div>
+<div aria-hidden="true" style="position: absolute; left: 0px; top: 300px; width: 6px; height: 62px; border-radius: 3px; background: linear-gradient(90deg, #A9A9AE, #E4E4E7 60%, #BDBDC2)"></div>
+<div aria-hidden="true" style="position: absolute; left: 420px; top: 256px; width: 6px; height: 96px; border-radius: 3px; background: linear-gradient(90deg, #A9A9AE, #E4E4E7 60%, #BDBDC2)"></div>
+<div style="position: absolute; left: 4px; top: 4px; width: 418px; height: 872px; border-radius: 66px; background: linear-gradient(145deg, #F7F7F8 0%, #C6C6CB 30%, #EEEEF0 55%, #B9B9BE 80%, #E9E9EC 100%); box-shadow: 0 1px 1px rgba(0,0,0,0.10)">
+<div style="position: absolute; left: 3px; top: 3px; width: 412px; height: 866px; border-radius: 63px; background: #0A0A0B">
+<div class="screen" onClick="{{navTap}}" style="position: absolute; left: 11px; top: 11px; width: 390px; height: 844px; border-radius: 54px; overflow: hidden; background: #FBF9F6">
+<div class="enter-slide" style="position: absolute; left: 0px; top: 0px; width: 390px; height: 844px">
+<p style="position: absolute; left: 24px; top: 56px; margin: 0px; font-size: 26px; font-weight: 600; color: #1F1F1F">Profile</p>
+<button type="button" class="hb" style="right: 24px" aria-label="Profile options" onClick="{{menu}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.6" fill="currentColor"></circle><circle cx="12" cy="12" r="1.6" fill="currentColor"></circle><circle cx="19" cy="12" r="1.6" fill="currentColor"></circle></svg></button>
+<div class="{{topCls}}"><div class="phead"><div class="pav"><img src="images-1/24628ea306e7fd153ad42f7b02d3ac9b.jpg" alt="Your profile photo"><button type="button" class="pedit" aria-label="Change profile photo" onClick="{{editPhoto}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"></path><path d="M13.5 6.5l4 4"></path></svg></button></div>
+<p class="pname">{{fullName}}</p>
+<p class="pstats"><b>33</b> items<span class="psep"></span>Joined in 2026</p></div></div>
+<div class="pscroll" onScroll="{{onScroll}}"><div style="height: 222px" aria-hidden="true"></div>
+<div class="pcard"><div class="pbody">
+<div class="pr"><span class="pri"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"></rect><path d="M3.5 6.5l8.5 6.5 8.5-6.5"></path></svg></span><div style="flex: 1; min-width: 0"><p class="prk">EMAIL</p><p class="prv">{{email}}</p></div></div>
+<div class="pr"><span class="pri"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg></span><div style="flex: 1; min-width: 0"><p class="prk">PASSWORD</p><p class="prv">••••••••••</p></div><button type="button" class="pch" onClick="{{change}}">Change</button></div>
+<div class="pr"><span class="pri"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"></path><circle cx="12" cy="10" r="2.4"></circle></svg></span><div style="flex: 1; min-width: 0"><p class="prk">ADDRESS</p><p class="prv">2020 Front Street NE<br>Seattle, WA 98052</p></div></div>
+<div class="pr"><span class="pri"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"></rect><path d="M11 18.5h2"></path></svg></span><div style="flex: 1; min-width: 0"><p class="prk">PHONE</p><p class="prv">+1 206 555 0151</p></div></div>
+<div class="pr"><span class="pri"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"></path></svg></span><div style="flex: 1; min-width: 0"><p class="prk">GENDER</p><p class="prv">Female</p></div></div>
+<div class="pr"><span class="pri"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"></rect><path d="M4 10h16M9 3v4M15 3v4"></path></svg></span><div style="flex: 1; min-width: 0"><p class="prk">DATE OF BIRTH</p><p class="prv">05.19.1985</p></div></div>
+<div class="pr"><span class="pri"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.2"></circle><path d="M12 8v13M8 21l4-7 4 7M6.5 11h11"></path></svg></span><div style="flex: 1; min-width: 0"><p class="prk">AI AVATAR</p><p class="prv">5 ft 6 in · Bust 32</p></div><a href="SetupMeasureB.dc.html" class="pch">Update</a></div>
+</div></div>
+<button type="button" class="pout" onClick="{{signOut}}">Sign out</button>
+<a href="Main.dc.html" ref="{{outRef}}" tabindex="-1" aria-hidden="true" style="display: none"></a>
+</div>
+<sc-if value="{{toast}}" hint-placeholder-val="{{ false }}"><div class="toast" style="top: 690px; z-index: 30" role="status">{{toast}}</div></sc-if>
+<nav class="tabbar" aria-label="Main">
+<svg class="tbg" width="390" height="96" viewBox="0 0 390 96" aria-hidden="true"><path d="M0 22 H138 C163 22 170 3 195 3 C220 3 227 22 252 22 H390 V96 H0 Z" fill="#FFFFFF"></path></svg>
+<a href="Home.dc.html" class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"></path></svg><span>Home</span></a>
+<a href="Closet.dc.html" class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(0 2)"><path d="M12 7a2 2 0 1 1 2-2"></path><path d="M12 7v2L3 16h18l-9-7"></path></g></svg><span>My Closet</span></a>
+<a href="Add.dc.html" class="tab add" aria-label="Scan a new item"><span class="plus"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v12M6 12h12"></path></svg></span></a>
+<a href="Favorites.dc.html" class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.3s-7.6-4.5-9.3-9.2C1.5 7.5 3.8 4.4 7.1 4.4c2 0 3.7 1.1 4.9 2.9 1.2-1.8 2.9-2.9 4.9-2.9 3.3 0 5.6 3.1 4.4 6.7-1.7 4.7-9.3 9.2-9.3 9.2z"></path></svg><span>My Favorites</span></a>
+<a href="Profile.dc.html" class="tab on" aria-current="page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"></path></svg><span>Profile</span></a>
+<span class="homebar"></span>
+</nav>
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}"><div class="{{scrimCls}}" onClick="{{closeMenu}}" aria-hidden="true"></div>
+<div class="{{sheetCls}}" role="dialog" aria-modal="true" aria-label="Profile actions" onKeyDown="{{menuKey}}">
+<span class="grab"></span>
+<sc-if value="{{notShare}}" hint-placeholder-val="{{ true }}"><div class="{{l1Cls}}">
+<button type="button" class="shx" aria-label="Close" onClick="{{closeMenu}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+<p class="sht">Profile actions</p>
+<button type="button" class="act" onClick="{{aEdit}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"></path></svg>Edit profile info</button>
+<button type="button" class="act" onClick="{{aReset}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg>Reset password</button>
+<a href="Settings.dc.html" class="act" onClick="{{aGen}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>App settings</a>
+<a href="SetupWelcome.dc.html" class="act" onClick="{{aGen}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3l1.6 4.4L16 9l-4.4 1.6L10 15l-1.6-4.4L4 9l4.4-1.6z"></path><path d="M18 14l.8 2.2L21 17l-2.2.8L18 20l-.8-2.2L15 17l2.2-.8z"></path></svg>Generate new AI avatar</a>
+<button type="button" class="act" onClick="{{aShare}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.5"></circle><circle cx="6" cy="12" r="2.5"></circle><circle cx="18" cy="19" r="2.5"></circle><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"></path></svg>Share my profile</button>
+<button type="button" class="act del" onClick="{{aClose}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#EE2448" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1.5"></rect><path d="M5 9v10a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V9"></path><path d="M10 13h4"></path></svg>Close account</button>
+</div></sc-if>
+<sc-if value="{{shareOpen}}" hint-placeholder-val="{{ false }}"><div class="l2">
+<button type="button" class="shx" aria-label="Back to profile actions" onClick="{{shareBack}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<p class="sht">Share my profile</p>
+<div class="wproto"><span class="wpi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><circle cx="12" cy="7.8" r=".9" fill="currentColor"></circle></svg></span><p class="wpt">Prototype only</p><p class="wpd">This is where you could share your profile and outfits with friends, so they can see your style and vote on what you wear.</p></div>
+</div></sc-if>
+</div></sc-if>
+
+
+</div>
+<sc-if value="{{navBusy}}" hint-placeholder-val="{{ false }}"><div class="navload" role="status" aria-label="Loading"><span class="spin"></span></div></sc-if>
+<div style="position: absolute; left: 0px; top: 0px; width: 390px; height: 54px; display: flex; align-items: center; justify-content: space-between; padding: 6px 30px 0px 46px; box-sizing: border-box; color: #111111; font-size: 16px; font-weight: 600; letter-spacing: -0.2px; pointer-events: none">
+<span>{{clock}}</span>
+<span style="display: flex; align-items: center; gap: 6px" aria-hidden="true">
+<svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"></rect><rect x="5" y="5.5" width="3" height="6.5" rx="1"></rect><rect x="10" y="3" width="3" height="9" rx="1"></rect><rect x="15" y="0" width="3" height="12" rx="1"></rect></svg>
+<svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><path d="M8 2.2c2.4 0 4.6.9 6.3 2.5l1.2-1.3C13.4 1.4 10.8.4 8 .4S2.6 1.4.5 3.4l1.2 1.3C3.4 3.1 5.6 2.2 8 2.2zm0 3.5c1.4 0 2.8.5 3.8 1.5L13 5.9C11.6 4.6 9.9 3.9 8 3.9S4.4 4.6 3 5.9l1.2 1.3c1-.9 2.4-1.5 3.8-1.5zm0 3.4c-.6 0-1.2.2-1.6.6L8 11.6l1.6-1.9c-.4-.4-1-.6-1.6-.6z"></path></svg>
+<svg width="27" height="13" viewBox="0 0 27 13" fill="none"><rect x="0.5" y="0.5" width="22" height="12" rx="3.5" stroke="currentColor" opacity="0.4"></rect><rect x="2" y="2" width="19" height="9" rx="2" fill="currentColor"></rect><path d="M24.5 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2z" fill="currentColor" opacity="0.45"></path></svg>
+</span>
+</div>
+<div aria-hidden="true" style="position: absolute; left: 135px; top: 11px; width: 120px; height: 35px; border-radius: 18px; background: #000000"></div>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":660,"height":1000}}'>
+class Component extends DCLogic {
+constructor(props){ super(props); this.state = { toast: '', menu: false, closing: false, mini: false }; }
+componentDidMount() { this.clockTimer = setInterval(() => this.forceUpdate(), 10000);  }
+componentWillUnmount() { clearInterval(this.clockTimer); clearTimeout(this.navT); clearTimeout(this.tt); }
+account() { try { return JSON.parse(localStorage.getItem('t2w_account') || 'null'); } catch (e) { return null; } }
+saveAccount(a) { try { localStorage.setItem('t2w_account', JSON.stringify(a)); } catch (e) {} }
+clearAccount() { try { localStorage.removeItem('t2w_account'); } catch (e) {} }
+clock() { const d = new Date(); return (d.getHours() % 12 || 12) + ':' + String(d.getMinutes()).padStart(2, '0'); }
+vals() {
+const a = this.account(); const close = () => { if (this.state.closing) return; this.setState({ closing: true }); clearTimeout(this.ct); this.ct = setTimeout(() => this.setState({ menu: false, closing: false }), 260); }; const act = (t) => { close(); setTimeout(() => say(t), 120); }; const say = (t) => { this.setState({ toast: t }); clearTimeout(this.tt); this.tt = setTimeout(() => this.setState({ toast: '' }), 1800); };
+return { topCls: this.state.mini ? 'ptop mini' : 'ptop', onScroll: (e) => { const t = e.currentTarget.scrollTop; const m = this.state.mini ? t > 12 : t > 40; if (m !== this.state.mini) this.setState({ mini: m }); }, fullName: a && a.name ? a.name : 'Beth Davies', email: a && a.email ? a.email : 'beth.davies@gmail.com', toast: this.state.toast,
+menu: () => { clearTimeout(this.ct); this.setState({ menu: true, closing: false, share: false, shBk: false }); }, menuOpen: this.state.menu, sheetCls: this.state.closing ? 'sheet out' : 'sheet', scrimCls: this.state.closing ? 'scrim2 out' : 'scrim2', closeMenu: () => close(), menuKey: (e) => { if (e.key === 'Escape') { if (this.state.share) this.setState({ share: false, shBk: true }); else close(); } },
+aEdit: () => act('Editing is coming soon'), aReset: () => act('We sent a reset link to your email'), aSettings: () => act('Settings are coming soon'), aGen: () => { this.setState({ menu: false }); }, aShare: () => this.setState({ share: true, shBk: false }), shareOpen: !!this.state.share, notShare: !this.state.share, l1Cls: this.state.shBk ? 'l1 back' : 'l1', shareBack: () => this.setState({ share: false, shBk: true }), aClose: () => act('Account closing is disabled in this prototype'), editPhoto: () => say('Photo editing is coming soon'), change: () => say('Password change is coming soon'),
+outRef: (el) => { this.outEl = el; }, signOut: () => { this.clearAccount(); if (this.outEl) this.outEl.click(); } };
+}
+navTap(e) { if (e.defaultPrevented) return; const t = e.target && e.target.closest ? e.target.closest('a[href]') : null; if (!t) return; const h = t.getAttribute('href') || ''; if (!/\.dc\.html$/.test(h)) return; this.navBusy = true; this.forceUpdate(); clearTimeout(this.navT); this.navT = setTimeout(() => { this.navBusy = false; this.forceUpdate(); }, 3000); }
+renderVals() { const a = this.account(); return Object.assign({ navTap: (e) => this.navTap(e), navBusy: !!this.navBusy, clock: this.clock(), firstName: a && a.name ? a.name.trim().split(' ')[0] : 'Beth' }, this.vals()); }
+}
+</script>
+</body>
+</html>

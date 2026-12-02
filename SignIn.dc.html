@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sign in</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;padding:0;overflow:hidden;width:660px;height:1000px}
+a{color:#EE2448}a:hover{color:#C8143A}
+.enter-slide{animation:enterSlide .5s cubic-bezier(.2,.75,.2,1) both}
+.enter-fade{animation:enterFade .6s ease-out both}
+.enter-slide > *{animation:enterItem .55s cubic-bezier(.2,.75,.2,1) both}
+.enter-slide > *:nth-child(2){animation-delay:.04s}.enter-slide > *:nth-child(3){animation-delay:.08s}.enter-slide > *:nth-child(4){animation-delay:.12s}.enter-slide > *:nth-child(5){animation-delay:.16s}.enter-slide > *:nth-child(6){animation-delay:.2s}.enter-slide > *:nth-child(7){animation-delay:.24s}.enter-slide > *:nth-child(n+8){animation-delay:.28s}
+@keyframes enterSlide{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}
+@keyframes enterFade{from{opacity:0}to{opacity:1}}
+@keyframes enterItem{from{opacity:0}to{opacity:1}}
+.navload{position:absolute;inset:0;background:rgba(248,244,238,.55);display:flex;align-items:center;justify-content:center;animation:navIn .2s ease-out both;z-index:5}
+.spin{width:44px;height:44px;border-radius:50%;background:conic-gradient(from 0deg,rgba(241,40,168,0) 0deg,#F128A8 140deg,#EE2448 360deg);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));animation:spin360 .8s linear infinite}
+@keyframes spin360{to{transform:rotate(360deg)}}
+@keyframes navIn{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.enter-slide,.enter-fade,.enter-slide > *{animation:none}.spin{animation-duration:2s}}
+.screen{background-color:#F8F4EE;background-image:repeating-linear-gradient(0deg,rgba(120,95,60,.045) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(120,95,60,.04) 0 1px,transparent 1px 4px)}
+.lnk{text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:2px;text-underline-offset:4px;transition:text-decoration-color .2s,color .2s;border-radius:4px}
+.lnk:hover{color:#000000;text-decoration-color:#EE2448}
+.lnk:focus-visible{outline:2px solid #EE2448;outline-offset:3px}
+.note b{color:#1F1F1F;font-weight:600}
+.note{position:absolute;left:0;top:950px;width:660px;margin:0;text-align:center;font-size:13px;color:#6B6B73}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.back{position:absolute;left:18px;top:58px;width:44px;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.85);box-shadow:0 1px 3px rgba(80,60,30,0.10)}
+.back:hover{background:#FFFFFF}
+.field{position:relative;display:flex;align-items:center;gap:12px;height:54px;padding:0 16px;box-sizing:border-box;border-radius:16px;background:#FCFAF7;border:1.5px solid #E8E0D4;transition:border-color .2s,box-shadow .2s,background .2s}
+.field:focus-within{border-color:#EE2448;background:#FFFFFF;box-shadow:0 0 0 4px rgba(238,36,72,0.12)}
+.field input{flex:1;min-width:0;border:0;outline:none;background:transparent;font:inherit;font-size:15px;color:#1F1F1F}
+.field input::placeholder{color:#8A8A93}
+.social{flex:1;gap:10px;height:50px;border-radius:25px;border:1.5px solid #E5DCCF;background:#FFFFFF;color:#1F1F1F;font-size:15px;font-weight:500;display:flex;align-items:center;justify-content:center;text-decoration:none;transition:background .2s,border-color .2s}
+.social:hover{background:#FFFDFA;border-color:#CDBFAC;color:#1F1F1F}
+.ok{width:22px;height:22px;border-radius:11px;background:#1F8A4C;display:flex;align-items:center;justify-content:center;animation:pop .25s ease-out}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.meter{padding:2px 4px 0}
+.seg{flex:1;height:5px;border-radius:3px;background:#E6DDD0;transition:background .25s}
+.seg.l1{background:#D93A45}.seg.l2{background:#E8890C}.seg.l3{background:#3BA55D}.seg.l4{background:#1F8A4C}
+.rule{display:flex;align-items:center;gap:6px;color:#6B6B73;transition:color .2s}
+.rule .tick{width:16px;height:16px;border-radius:8px;border:1.5px solid #C9C9D0;color:transparent;display:flex;align-items:center;justify-content:center;box-sizing:border-box;transition:all .2s}
+.rule.met{color:#1F8A4C;font-weight:500}
+.rule.met .tick{background:#1F8A4C;border-color:#1F8A4C;color:#FFFFFF}
+.eye{width:40px;height:40px;margin-right:-10px;border:0;border-radius:20px;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.eye:hover{background:#ECECEF}
+@property --edge{syntax:'<angle>';initial-value:0deg;inherits:false}
+.cta::before{content:"";position:absolute;inset:-3px;border-radius:31px;padding:3px;background:conic-gradient(from var(--edge),rgba(255,255,255,0) 0deg,rgba(255,255,255,0) 200deg,#FFD0E0 260deg,#FFFFFF 300deg,#FF9CC0 330deg,rgba(255,255,255,0) 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .35s;animation:edge 2.2s linear infinite;pointer-events:none;filter:drop-shadow(0 0 6px #FF7FAE)}
+.cta:hover,.cta:focus-visible{transform:translateY(-1px);outline:none;box-shadow:0 0 0 1px rgba(255,255,255,.8),0 0 18px 3px rgba(241,40,168,.45),0 0 40px 8px rgba(238,36,72,.25),0 10px 26px rgba(238,36,72,.35)}
+.cta:hover::before,.cta:focus-visible::before{opacity:1}
+@keyframes edge{to{--edge:360deg}}
+@media (prefers-reduced-motion: reduce){.cta::before{animation:none}}
+</style>
+</helmet>
+<div style="width: 660px; height: 1000px; position: relative; overflow: hidden; background: #F2F2F3; font-family: Poppins, system-ui, sans-serif">
+<div style="position: absolute; left: 117px; top: 48px; width: 426px; height: 880px">
+<div aria-hidden="true" style="position: absolute; left: -52px; top: 862px; width: 530px; height: 22px; background: radial-gradient(ellipse at 50% 40%, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.42) 30%, rgba(0,0,0,0.15) 55%, rgba(0,0,0,0) 72%); filter: blur(3px)"></div>
+<div aria-hidden="true" style="position: absolute; left: 0px; top: 168px; width: 6px; height: 32px; border-radius: 3px; background: linear-gradient(90deg, #A9A9AE, #E4E4E7 60%, #BDBDC2)"></div>
+<div aria-hidden="true" style="position: absolute; left: 0px; top: 226px; width: 6px; height: 62px; border-radius: 3px; background: linear-gradient(90deg, #A9A9AE, #E4E4E7 60%, #BDBDC2)"></div>
+<div aria-hidden="true" style="position: absolute; left: 0px; top: 300px; width: 6px; height: 62px; border-radius: 3px; background: linear-gradient(90deg, #A9A9AE, #E4E4E7 60%, #BDBDC2)"></div>
+<div aria-hidden="true" style="position: absolute; left: 420px; top: 256px; width: 6px; height: 96px; border-radius: 3px; background: linear-gradient(90deg, #A9A9AE, #E4E4E7 60%, #BDBDC2)"></div>
+<div style="position: absolute; left: 4px; top: 4px; width: 418px; height: 872px; border-radius: 66px; background: linear-gradient(145deg, #F7F7F8 0%, #C6C6CB 30%, #EEEEF0 55%, #B9B9BE 80%, #E9E9EC 100%); box-shadow: 0 1px 1px rgba(0,0,0,0.10)">
+<div style="position: absolute; left: 3px; top: 3px; width: 412px; height: 866px; border-radius: 63px; background: #0A0A0B">
+<div class="screen" onClick="{{navTap}}" style="position: absolute; left: 11px; top: 11px; width: 390px; height: 844px; border-radius: 54px; overflow: hidden">
+<div class="enter-slide" style="position: absolute; left: 0px; top: 0px; width: 390px; height: 844px">
+<a href="Welcome.dc.html" class="back" aria-label="Back to welcome"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F1F1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<img src="images-2/e2bfed7474220b05856d05c4a130607e.svg" alt="tag2wear" style="position: absolute; left: 105px; top: 124px; width: 180px; height: auto">
+<h1 style="position: absolute; left: 24px; top: 204px; width: 342px; margin: 0px; text-align: center; font-family: 'Dancing Script', cursive; font-weight: 600; font-size: 36px; line-height: 1.1; color: #1F1F1F">Welcome back!</h1>
+<p style="position: absolute; left: 40px; top: 254px; width: 310px; margin: 0px; text-align: center; font-size: 14px; line-height: 1.5; color: #55555C">Log in to see what to wear today.</p>
+<form style="position: absolute; left: 24px; top: 298px; width: 342px; display: flex; flex-direction: column; gap: 14px; margin: 0px">
+<div class="field">
+<label for="si-email" class="sr">Email</label>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8A8A93" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"></rect><path d="M4 7l8 6 8-6"></path></svg>
+<input id="si-email" type="email" placeholder="Email" autocomplete="email" value="{{email}}" onInput="{{on_email}}">
+
+</div>
+<div class="field">
+<label for="si-pw" class="sr">Password</label>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8A8A93" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"></rect><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"></path></svg>
+<input id="si-pw" type="{{pwType}}" placeholder="Password" autocomplete="current-password" value="{{pw}}" onInput="{{on_pw}}">
+<button type="button" class="eye" aria-label="{{eyeLabel}}" onClick="{{toggle}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B6B73" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+</div>
+</form>
+<a href="#" class="lnk" style="position: absolute; right: 28px; top: 434px; font-size: 13.5px; font-weight: 600; color: #000000">Forgot password?</a>
+<sc-if value="{{err}}" hint-placeholder-val="{{ false }}"><p role="alert" style="position: absolute; left: 24px; top: 446px; width: 200px; margin: 0px; font-size: 12.5px; line-height: 1.35; color: #C21D3A">{{err}}</p></sc-if>
+<a class="cta" href="SetupWelcome.dc.html" ref="{{ctaRef}}" onClick="{{login}}" style="position: absolute; left: 24px; right: 24px; top: 476px; height: 56px; border-radius: 28px; background: linear-gradient(90deg, #F128A8, #EE2448); color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 600; text-decoration: none; box-shadow: 0 8px 22px rgba(238,36,72,0.30); transition: transform .2s, box-shadow .2s">{{ctaLabel}}</a>
+<div style="position: absolute; left: 24px; top: 556px; width: 342px; display: flex; align-items: center; gap: 12px; color: #8A8A93; font-size: 13px"><span style="flex: 1; height: 1px; background: #E2D8CA"></span>or<span style="flex: 1; height: 1px; background: #E2D8CA"></span></div>
+<div style="position: absolute; left: 24px; top: 590px; width: 342px; display: flex; gap: 12px">
+<a href="SetupWelcome.dc.html" class="social" aria-label="Continue with Apple"><svg width="18" height="18" viewBox="0 0 24 24" fill="#000000" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"></path></svg><span>Apple</span></a>
+<a href="SetupWelcome.dc.html" class="social" aria-label="Continue with Google"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"></path><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"></path><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"></path><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"></path></svg><span>Google</span></a>
+</div>
+<p style="position: absolute; left: 0px; top: 676px; width: 390px; margin: 0px; text-align: center; font-size: 15px; color: #3A3A3F">New to Tag2Wear? <a href="SignUp.dc.html" class="lnk" style="font-weight: 600; color: #000000">Create account</a></p>
+
+</div>
+<sc-if value="{{navBusy}}" hint-placeholder-val="{{ false }}"><div class="navload" role="status" aria-label="Loading"><span class="spin"></span></div></sc-if>
+<div style="position: absolute; left: 0px; top: 0px; width: 390px; height: 54px; display: flex; align-items: center; justify-content: space-between; padding: 6px 30px 0px 46px; box-sizing: border-box; color: #111111; font-size: 16px; font-weight: 600; letter-spacing: -0.2px; pointer-events: none">
+<span>{{clock}}</span>
+<span style="display: flex; align-items: center; gap: 6px" aria-hidden="true">
+<svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"></rect><rect x="5" y="5.5" width="3" height="6.5" rx="1"></rect><rect x="10" y="3" width="3" height="9" rx="1"></rect><rect x="15" y="0" width="3" height="12" rx="1"></rect></svg>
+<svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><path d="M8 2.2c2.4 0 4.6.9 6.3 2.5l1.2-1.3C13.4 1.4 10.8.4 8 .4S2.6 1.4.5 3.4l1.2 1.3C3.4 3.1 5.6 2.2 8 2.2zm0 3.5c1.4 0 2.8.5 3.8 1.5L13 5.9C11.6 4.6 9.9 3.9 8 3.9S4.4 4.6 3 5.9l1.2 1.3c1-.9 2.4-1.5 3.8-1.5zm0 3.4c-.6 0-1.2.2-1.6.6L8 11.6l1.6-1.9c-.4-.4-1-.6-1.6-.6z"></path></svg>
+<svg width="27" height="13" viewBox="0 0 27 13" fill="none"><rect x="0.5" y="0.5" width="22" height="12" rx="3.5" stroke="currentColor" opacity="0.4"></rect><rect x="2" y="2" width="19" height="9" rx="2" fill="currentColor"></rect><path d="M24.5 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2z" fill="currentColor" opacity="0.45"></path></svg>
+</span>
+</div>
+<div aria-hidden="true" style="position: absolute; left: 135px; top: 11px; width: 120px; height: 35px; border-radius: 18px; background: #000000"></div>
+</div>
+</div>
+</div>
+</div>
+<p class="note">Demo login: <b>tag@gmail.com</b> / <b>tag123</b></p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":660,"height":1000}}'>
+class Component extends DCLogic {
+constructor(props){ super(props); this.state = { show: false, email: '', pw: '', err: '', busy: false }; } typeSeq(steps, done){ clearTimeout(this.tt); this.setState({ busy: true }); let i = 0, c = 0; const tick = () => { if (i >= steps.length) { this.tt = setTimeout(done, 350); return; } const [k, txt] = steps[i]; c++; const o = {}; o[k] = txt.slice(0, c); this.setState(o); if (c >= txt.length) { i++; c = 0; this.tt = setTimeout(tick, 220); } else { this.tt = setTimeout(tick, k === 'pw' ? 70 : 45); } }; this.tt = setTimeout(tick, 150); } go(){ this.going = true; if (this.ctaEl) this.ctaEl.click(); }
+componentDidMount() { this.clockTimer = setInterval(() => this.forceUpdate(), 10000);  }
+componentWillUnmount() { clearInterval(this.clockTimer); clearTimeout(this.navT); clearTimeout(this.tt); }
+account() { try { return JSON.parse(localStorage.getItem('t2w_account') || 'null'); } catch (e) { return null; } }
+saveAccount(a) { try { localStorage.setItem('t2w_account', JSON.stringify(a)); } catch (e) {} }
+clearAccount() { try { localStorage.removeItem('t2w_account'); } catch (e) {} }
+clock() { const d = new Date(); return (d.getHours() % 12 || 12) + ':' + String(d.getMinutes()).padStart(2, '0'); }
+vals() {
+const login = (e) => { if (this.going) { this.going = false; return; } if (this.state.busy) { e.preventDefault(); return; } if (!this.state.email.trim() && !this.state.pw) { e.preventDefault(); this.typeSeq([['email', 'tag@gmail.com'], ['pw', 'tag123']], () => { this.saveAccount({ name: 'Beth Davies', email: 'tag@gmail.com' }); this.go(); }); return; } const a = this.account(); const m = this.state.email.trim().toLowerCase(); if (m === 'tag@gmail.com' && this.state.pw === 'tag123') { if (!a || a.email !== m) this.saveAccount({ name: 'Beth Davies', email: m }); return; } let err = ''; if (!a || a.email !== m) err = 'We couldn’t find an account with that email.'; else if (this.state.pw.length < 8) err = 'Check your password (8+ characters).'; if (err) { e.preventDefault(); this.setState({ err: err }); } }; return { ctaRef: (el) => { this.ctaEl = el; }, ctaLabel: this.state.busy ? 'Logging in…' : 'Log in', login: login, err: this.state.err, email: this.state.email, pw: this.state.pw, on_email: (e) => this.setState({ email: e.target.value, err: '' }), on_pw: (e) => this.setState({ pw: e.target.value, err: '' }), pwType: this.state.show ? 'text' : 'password', eyeLabel: this.state.show ? 'Hide password' : 'Show password', toggle: () => this.setState({ show: !this.state.show }) };
+}
+navTap(e) { if (e.defaultPrevented) return; const t = e.target && e.target.closest ? e.target.closest('a[href]') : null; if (!t) return; const h = t.getAttribute('href') || ''; if (!/\.dc\.html$/.test(h)) return; this.navBusy = true; this.forceUpdate(); clearTimeout(this.navT); this.navT = setTimeout(() => { this.navBusy = false; this.forceUpdate(); }, 3000); }
+renderVals() { const a = this.account(); return Object.assign({ navTap: (e) => this.navTap(e), navBusy: !!this.navBusy, clock: this.clock(), firstName: a && a.name ? a.name.trim().split(' ')[0] : 'Beth' }, this.vals()); }
+}
+</script>
+</body>
+</html>

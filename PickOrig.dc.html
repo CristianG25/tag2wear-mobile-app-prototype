@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Outfit details</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;padding:0;overflow:hidden;width:660px;height:1000px}
+a{color:#EE2448}a:hover{color:#C8143A}
+.enter-slide{animation:enterSlide .5s cubic-bezier(.2,.75,.2,1) both}
+.enter-fade{animation:enterFade .6s ease-out both}
+.enter-slide > *{animation:enterItem .55s cubic-bezier(.2,.75,.2,1) both}
+.enter-slide > *:nth-child(2){animation-delay:.04s}.enter-slide > *:nth-child(3){animation-delay:.08s}.enter-slide > *:nth-child(4){animation-delay:.12s}.enter-slide > *:nth-child(5){animation-delay:.16s}.enter-slide > *:nth-child(6){animation-delay:.2s}.enter-slide > *:nth-child(7){animation-delay:.24s}.enter-slide > *:nth-child(n+8){animation-delay:.28s}
+@keyframes enterSlide{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}
+@keyframes enterFade{from{opacity:0}to{opacity:1}}
+@keyframes enterItem{from{opacity:0}to{opacity:1}}
+.navload{position:absolute;inset:0;background:rgba(248,244,238,.55);display:flex;align-items:center;justify-content:center;animation:navIn .2s ease-out both;z-index:5}
+.spin{width:44px;height:44px;border-radius:50%;background:conic-gradient(from 0deg,rgba(241,40,168,0) 0deg,#F128A8 140deg,#EE2448 360deg);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));animation:spin360 .8s linear infinite}
+@keyframes spin360{to{transform:rotate(360deg)}}
+@keyframes navIn{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.enter-slide,.enter-fade,.enter-slide > *{animation:none}.spin{animation-duration:2s}}
+.tabbar{position:absolute;left:0;top:748px;width:390px;height:96px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:start;padding-top:26px;box-sizing:border-box}
+.tbg{position:absolute;left:0;top:0;filter:drop-shadow(0 -5px 14px rgba(40,25,10,.17))}
+.tab{position:relative;border:0;background:transparent;font:inherit;display:flex;flex-direction:column;align-items:center;gap:3px;color:#6B6B73;font-size:10.5px;white-space:nowrap;text-decoration:none;cursor:pointer;padding:0}
+.tab.on{color:#1F1F1F;font-weight:600}.tab:hover{color:#1F1F1F}
+.tab.on::after{content:"";position:absolute;top:44px;width:44px;height:3px;border-radius:2px;background:#EE2448}
+.tab.add .plus{width:40px;height:40px;margin-top:-16px;border-radius:20px;background:linear-gradient(135deg,#F128A8,#EE2448);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(238,36,72,.35);transition:transform .2s}
+.tab.add:hover .plus{transform:scale(1.07)}
+.homebar{position:absolute;left:128px;bottom:8px;width:134px;height:5px;border-radius:3px;background:#1A1A1A}
+.tab:focus-visible{outline:2px solid #EE2448;outline-offset:2px;border-radius:8px}
+.strip{position:absolute;left:24px;top:120px;width:342px;height:62px;border-radius:18px;background:#FFFFFF;box-shadow:0 2px 10px rgba(80,60,30,.07);display:flex;align-items:center;padding:0 16px;box-sizing:border-box;gap:10px}
+.strip p,.strip>span{white-space:nowrap}
+.btnP{height:48px;border:0;border-radius:24px;background:linear-gradient(90deg,#F128A8,#EE2448);color:#FFFFFF;font:inherit;font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 8px 20px rgba(238,36,72,.28);transition:transform .2s,box-shadow .2s}
+.btnP:hover{transform:translateY(-1px);box-shadow:0 0 18px 3px rgba(241,40,168,.4),0 10px 24px rgba(238,36,72,.35)}
+.btnS{height:48px;border-radius:24px;border:1.5px solid #E5DCCF;background:#FFFFFF;color:#1F1F1F;font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:border-color .2s,background .2s}
+.btnS:hover{border-color:#CDBFAC;background:#FFFDFA}
+.btnP:focus-visible,.btnS:focus-visible,.icb:focus-visible{outline:3px solid #EE2448;outline-offset:3px}
+.icb{width:44px;height:44px;border-radius:22px;border:0;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12);color:#1F1F1F}
+.icb:hover{background:#FFFFFF}
+.toast{position:absolute;left:50%;top:694px;transform:translateX(-50%);background:#1A1A1A;color:#FFFFFF;font-size:13.5px;font-weight:500;padding:10px 16px;border-radius:22px;white-space:nowrap;display:flex;align-items:center;gap:8px;animation:toastIn .3s ease-out both;z-index:4}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+.hb{position:absolute;top:58px;width:44px;height:44px;border-radius:22px;border:0;background:#FFFFFF;box-shadow:0 2px 8px rgba(80,60,30,.10);display:flex;align-items:center;justify-content:center;color:#1F1F1F;cursor:pointer;text-decoration:none}
+.hb:hover{box-shadow:0 3px 12px rgba(80,60,30,.18)}.hb:focus-visible{outline:3px solid #EE2448;outline-offset:2px}
+.hero2{position:absolute;left:24px;top:118px;width:198px;height:356px;border-radius:24px;overflow:hidden;background:#EFEAE4;box-shadow:0 6px 18px rgba(80,60,30,.10)}
+.hero2 img{width:100%;height:100%;object-fit:cover;object-position:center 15%;display:block}
+.aib{position:absolute;left:12px;bottom:12px;height:26px;padding:0 10px;border-radius:13px;background:#1A1A1A;color:#FFFFFF;font-size:11px;font-weight:600;display:flex;align-items:center}
+.lab{margin:0 0 8px;font-size:11px;font-weight:600;letter-spacing:.4px;color:#6B6B73;text-transform:uppercase}
+.pc{text-decoration:none;display:flex;flex-direction:column;align-items:flex-start;width:132px;margin:0 0 10px;padding:0;border:0;background:transparent;font:inherit;text-align:left;cursor:pointer}
+.pim{position:relative;display:block;width:132px;height:112px;border-radius:16px;overflow:hidden;background:#FFFFFF;box-shadow:0 1px 6px rgba(80,60,30,.08);transition:box-shadow .2s}
+.pc:hover .pim{box-shadow:0 0 0 2px #EE2448}.pc:focus-visible{outline:2px solid #EE2448;outline-offset:3px;border-radius:16px}
+.pim img{width:100%;height:100%;object-fit:cover;display:block}
+.ptag{position:absolute;left:6px;top:6px;height:20px;padding:0 8px;border-radius:10px;background:linear-gradient(90deg,#F128A8,#EE2448);color:#FFFFFF;font-size:10px;font-weight:600;display:flex;align-items:center;white-space:nowrap}
+.pn{margin-top:6px;font-size:12.5px;font-weight:600;line-height:1.3;color:#1F1F1F}.pb{font-size:11px;color:#6B6B73;margin-top:1px}
+.whyc2{position:absolute;left:24px;top:490px;width:342px;background:#FFFFFF;border-radius:20px;padding:14px 16px;box-sizing:border-box;box-shadow:0 2px 10px rgba(80,60,30,.07)}
+.wr{display:flex;align-items:baseline;gap:10px;font-size:12.5px;line-height:1.4;color:#3A3A3F;margin-top:6px}.wk2{width:62px;flex:none;font-weight:600;color:#1F1F1F}.wv2{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style>
+</helmet>
+<div style="width: 660px; height: 1000px; position: relative; overflow: hidden; background: #F2F2F3; font-family: Poppins, system-ui, sans-serif">
+<div style="position: absolute; left: 117px; top: 48px; width: 426px; height: 880px">
+<div aria-hidden="true" style="position: absolute; left: -52px; top: 862px; width: 530px; height: 22px; background: radial-gradient(ellipse at 50% 40%, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.42) 30%, rgba(0,0,0,0.15) 55%, rgba(0,0,0,0) 72%); filter: blur(3px)"></div>
+<div aria-hidden="true" style="position: absolute; left: 0px; top: 168px; width: 6px; height: 32px; border-radius: 3px; background: linear-gradient(90deg, #A9A9AE, #E4E4E7 60%, #BDBDC2)"></div>
+<div aria-hidden="true" style="position: absolute; left: 0px; top: 226px; width: 6px; height: 62px; border-radius: 3px; background: linear-gradient(90deg, #A9A9AE, #E4E4E7 60%, #BDBDC2)"></div>
+<div aria-hidden="true" style="position: absolute; left: 0px; top: 300px; width: 6px; height: 62px; border-radius: 3px; background: linear-gradient(90deg, #A9A9AE, #E4E4E7 60%, #BDBDC2)"></div>
+<div aria-hidden="true" style="position: absolute; left: 420px; top: 256px; width: 6px; height: 96px; border-radius: 3px; background: linear-gradient(90deg, #A9A9AE, #E4E4E7 60%, #BDBDC2)"></div>
+<div style="position: absolute; left: 4px; top: 4px; width: 418px; height: 872px; border-radius: 66px; background: linear-gradient(145deg, #F7F7F8 0%, #C6C6CB 30%, #EEEEF0 55%, #B9B9BE 80%, #E9E9EC 100%); box-shadow: 0 1px 1px rgba(0,0,0,0.10)">
+<div style="position: absolute; left: 3px; top: 3px; width: 412px; height: 866px; border-radius: 63px; background: #0A0A0B">
+<div class="screen" onClick="{{navTap}}" style="position: absolute; left: 11px; top: 11px; width: 390px; height: 844px; border-radius: 54px; overflow: hidden; background: #FBF9F6">
+<div class="enter-slide" style="position: absolute; left: 0px; top: 0px; width: 390px; height: 844px">
+<a href="Home.dc.html" class="hb" style="left: 24px" aria-label="Back to Home"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></a>
+<p style="position: absolute; left: 0px; top: 69px; width: 390px; margin: 0px; text-align: center; font-size: 18px; font-weight: 600; color: #1F1F1F; pointer-events: none">Today's outfit</p>
+<button type="button" class="hb" style="right: 24px" aria-label="Save to favorites" aria-pressed="{{favP}}" onClick="{{favT}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="{{favFill}}" stroke="{{favStroke}}" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.3s-7.6-4.5-9.3-9.2C1.5 7.5 3.8 4.4 7.1 4.4c2 0 3.7 1.1 4.9 2.9 1.2-1.8 2.9-2.9 4.9-2.9 3.3 0 5.6 3.1 4.4 6.7-1.7 4.7-9.3 9.2-9.3 9.2z"></path></svg></button>
+<div class="hero2"><img src="{{cur.img}}" alt="Your AI avatar wearing the {{cur.name}}"><span class="aib">AI avatar</span></div>
+<div style="position: absolute; left: 234px; top: 118px; width: 132px">
+<p class="lab">In this outfit</p>
+<sc-for list="{{cur.parts}}" as="p" hint-placeholder-count="2"><a href="Item.dc.html" class="pc" aria-label="{{p.type}}, {{p.brand}}" onClick="{{p.open}}"><span class="pim"><img src="{{p.img}}" alt="" style="object-position: {{p.pos}}"><sc-if value="{{p.tag}}" hint-placeholder-val="{{ false }}"><span class="ptag">{{p.tag}}</span></sc-if></span><span class="pn">{{p.type}}</span><span class="pb">{{p.brand}}</span></a></sc-for>
+</div>
+<div class="whyc2"><p style="margin: 0 0 4px; font-size: 13.5px; font-weight: 600; color: #1F1F1F; display: flex; align-items: center; gap: 6px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#EE2448" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18 9.5l-4.2 1.9L12 16l-1.8-4.6L6 9.5l4.2-1.9z"></path></svg>Why this outfit?</p>
+<div class="wr"><span class="wk2">Calendar</span><span class="wv2">{{cur.why}}</span></div><div class="wr"><span class="wk2">Weather</span><span class="wv2">{{cur.why2}}</span></div><div class="wr"><span class="wk2">History</span><span class="wv2">{{cur.hist}}</span></div></div>
+<div style="position: absolute; left: 24px; top: 696px; width: 342px; display: flex; gap: 12px">
+<button type="button" class="btnP" style="flex: 1" onClick="{{wear}}">Wear it</button>
+<button type="button" class="btnS" style="flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"></path><path d="M12 15V3"></path><path d="M7 8l5-5 5 5"></path></svg>Ask a friend</button>
+</div>
+<sc-if value="{{toast}}" hint-placeholder-val="{{ false }}"><div class="toast" style="top: 636px" role="status">✓ {{toast}}</div></sc-if>
+<nav class="tabbar" aria-label="Main">
+<svg class="tbg" width="390" height="96" viewBox="0 0 390 96" aria-hidden="true"><path d="M0 22 H138 C163 22 170 3 195 3 C220 3 227 22 252 22 H390 V96 H0 Z" fill="#FFFFFF"></path></svg>
+<a href="Home.dc.html" class="tab on" aria-current="page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"></path></svg><span>Home</span></a>
+<a href="Closet.dc.html" class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(0 2)"><path d="M12 7a2 2 0 1 1 2-2"></path><path d="M12 7v2L3 16h18l-9-7"></path></g></svg><span>My Closet</span></a>
+<button type="button" class="tab add" aria-label="Scan a new item"><span class="plus"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v12M6 12h12"></path></svg></span></button>
+<a href="Favorites.dc.html" class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.3s-7.6-4.5-9.3-9.2C1.5 7.5 3.8 4.4 7.1 4.4c2 0 3.7 1.1 4.9 2.9 1.2-1.8 2.9-2.9 4.9-2.9 3.3 0 5.6 3.1 4.4 6.7-1.7 4.7-9.3 9.2-9.3 9.2z"></path></svg><span>My Favorites</span></a>
+<a href="Profile.dc.html" class="tab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"></path></svg><span>Profile</span></a>
+<span class="homebar"></span>
+</nav>
+
+</div>
+<sc-if value="{{navBusy}}" hint-placeholder-val="{{ false }}"><div class="navload" role="status" aria-label="Loading"><span class="spin"></span></div></sc-if>
+<div style="position: absolute; left: 0px; top: 0px; width: 390px; height: 54px; display: flex; align-items: center; justify-content: space-between; padding: 6px 30px 0px 46px; box-sizing: border-box; color: #111111; font-size: 16px; font-weight: 600; letter-spacing: -0.2px; pointer-events: none">
+<span>{{clock}}</span>
+<span style="display: flex; align-items: center; gap: 6px" aria-hidden="true">
+<svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"></rect><rect x="5" y="5.5" width="3" height="6.5" rx="1"></rect><rect x="10" y="3" width="3" height="9" rx="1"></rect><rect x="15" y="0" width="3" height="12" rx="1"></rect></svg>
+<svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><path d="M8 2.2c2.4 0 4.6.9 6.3 2.5l1.2-1.3C13.4 1.4 10.8.4 8 .4S2.6 1.4.5 3.4l1.2 1.3C3.4 3.1 5.6 2.2 8 2.2zm0 3.5c1.4 0 2.8.5 3.8 1.5L13 5.9C11.6 4.6 9.9 3.9 8 3.9S4.4 4.6 3 5.9l1.2 1.3c1-.9 2.4-1.5 3.8-1.5zm0 3.4c-.6 0-1.2.2-1.6.6L8 11.6l1.6-1.9c-.4-.4-1-.6-1.6-.6z"></path></svg>
+<svg width="27" height="13" viewBox="0 0 27 13" fill="none"><rect x="0.5" y="0.5" width="22" height="12" rx="3.5" stroke="currentColor" opacity="0.4"></rect><rect x="2" y="2" width="19" height="9" rx="2" fill="currentColor"></rect><path d="M24.5 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2z" fill="currentColor" opacity="0.45"></path></svg>
+</span>
+</div>
+<div aria-hidden="true" style="position: absolute; left: 135px; top: 11px; width: 120px; height: 35px; border-radius: 18px; background: #000000"></div>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":660,"height":1000}}'>
+class Component extends DCLogic {
+constructor(props){ super(props); let k = 0; try { k = parseInt(localStorage.getItem('t2w_outfit') || '0', 10) || 0; } catch (e) {} this.state = { i: k % 4, fav: false, toast: '' }; }
+componentDidMount() { this.clockTimer = setInterval(() => this.forceUpdate(), 10000);  }
+componentWillUnmount() { clearInterval(this.clockTimer); clearTimeout(this.navT); clearTimeout(this.tt); }
+account() { try { return JSON.parse(localStorage.getItem('t2w_account') || 'null'); } catch (e) { return null; } }
+saveAccount(a) { try { localStorage.setItem('t2w_account', JSON.stringify(a)); } catch (e) {} }
+clearAccount() { try { localStorage.removeItem('t2w_account'); } catch (e) {} }
+clock() { const d = new Date(); return (d.getHours() % 12 || 12) + ':' + String(d.getMinutes()).padStart(2, '0'); }
+vals() {
+const O = JSON.parse('[{"img": "images-1/5aa2533ce83ce31acde6fc374c49143a.jpg", "main": "oscar", "name": "Oscar blossom dress", "type": "Dress", "brand": "Oscar de la Renta", "m": [1, 1, 2, 1, 0, 0], "worn": "Sep 10, 2026", "times": "5 times", "why": "Meetings, then dinner at 7", "why2": "48°F: add the pink jacket", "hist": "Last worn 2 months ago", "parts": [{"id": "oscar", "type": "Dress", "img": "images-2/a3cb236a2c85aa76e24cd658e0d9ee12.jpg", "name": "Oscar blossom dress", "brand": "Oscar de la Renta", "pos": "center 30%", "tag": ""}, {"id": "ao_jacket", "type": "Jacket", "img": "images-2/b6e5dc9d09e76f689df230937e46d592.jpg", "name": "Alice + Olivia cropped jacket", "brand": "Alice + Olivia", "pos": "center 40%", "tag": "Layer for 48°F"}]}, {"img": "images-1/5840a04e1dd9c3279ddbb5ce2f764a40.jpg", "main": "sp_jacket", "name": "Self-Portrait knit jacket", "type": "Jacket", "brand": "Self-Portrait", "m": [0, 0, 0, 1, 2, 0], "worn": "Oct 22, 2026", "times": "3 times", "why": "Client lunch at 1 pm", "why2": "Warm knit for 48°F", "hist": "Worn 3 times this year", "parts": [{"id": "sp_jacket", "type": "Jacket", "img": "images-1/3ada116133f79eea40fa62d0a7cc61e9.jpg", "name": "Self-Portrait knit jacket", "brand": "Self-Portrait", "pos": "center 25%", "tag": ""}, {"id": "sp_skirt", "type": "Skirt", "img": "images-1/3ada116133f79eea40fa62d0a7cc61e9.jpg", "name": "Matching knit skirt", "brand": "Self-Portrait", "pos": "center 92%", "tag": ""}]}, {"img": "images-2/ca369ea44b002b2e726bf6bb2fe956ef.jpg", "main": "ao_jacket", "name": "Alice + Olivia cropped jacket", "type": "Jacket", "brand": "Alice + Olivia", "m": [0, 1, 1, 0, 0, 0], "worn": "Aug 28, 2026", "times": "2 times", "why": "Coffee with Ana at 4 pm", "why2": "Light layers, mild afternoon", "hist": "Rediscover: not worn in 11 weeks", "parts": [{"id": "ao_jacket", "type": "Jacket", "img": "images-2/b6e5dc9d09e76f689df230937e46d592.jpg", "name": "Alice + Olivia cropped jacket", "brand": "Alice + Olivia", "pos": "center 40%", "tag": ""}, {"id": "pants", "type": "Pants", "img": "images-1/33f4a0f2418d5ef409a5e6df151c04a3.jpg", "name": "White flare pants", "brand": "Brand not added", "pos": "center 75%", "tag": ""}]}, {"img": "images-1/4f72cc5df5b54481cb0bf8a36b36a1c6.jpg", "main": "dior_jacket", "name": "Dior tweed jacket", "type": "Jacket", "brand": "Dior", "m": [2, 2, 0, 0, 0, 0], "worn": "Jul 14, 2026", "times": "4 times", "why": "Dinner with friends at 7", "why2": "Pair with tights for 48°F", "hist": "A favorite: 4 wears since summer", "parts": [{"id": "dior_jacket", "type": "Jacket", "img": "images-1/427dd7cae558a92e39a8298b03893999.jpg", "name": "Dior tweed jacket", "brand": "Dior", "pos": "center 35%", "tag": ""}, {"id": "dior_shorts", "type": "Shorts", "img": "images-1/354fc9e859da4a195dc1525afc6c6155.jpg", "name": "Matching tweed shorts", "brand": "Dior", "pos": "center 50%", "tag": ""}]}]'); const d = new Date(); const today = d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }); const cur = Object.assign({}, O[this.state.i]); cur.parts = cur.parts.map((p) => Object.assign({}, p, { open: () => { try { localStorage.setItem('t2w_item', p.id); localStorage.setItem('t2w_from', 'Outfit.dc.html'); } catch (e) {} } }));
+return { cur: cur, favP: this.state.fav ? 'true' : 'false', favFill: this.state.fav ? '#EE2448' : 'none', favStroke: this.state.fav ? '#EE2448' : '#1F1F1F', favT: () => { const f = !this.state.fav; this.setState({ fav: f, toast: f ? 'Saved to favorites' : '' }); clearTimeout(this.tt); if (f) this.tt = setTimeout(() => this.setState({ toast: '' }), 2000); }, toast: this.state.toast,
+wear: () => { this.setState({ toast: 'Logged for today. Have a great day!' }); clearTimeout(this.tt); this.tt = setTimeout(() => this.setState({ toast: '' }), 2400); } };
+}
+navTap(e) { if (e.defaultPrevented) return; const t = e.target && e.target.closest ? e.target.closest('a[href]') : null; if (!t) return; const h = t.getAttribute('href') || ''; if (!/\.dc\.html$/.test(h)) return; this.navBusy = true; this.forceUpdate(); clearTimeout(this.navT); this.navT = setTimeout(() => { this.navBusy = false; this.forceUpdate(); }, 3000); }
+renderVals() { const a = this.account(); return Object.assign({ navTap: (e) => this.navTap(e), navBusy: !!this.navBusy, clock: this.clock(), firstName: a && a.name ? a.name.trim().split(' ')[0] : 'Beth' }, this.vals()); }
+}
+</script>
+</body>
+</html>
