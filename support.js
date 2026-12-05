@@ -19,6 +19,7 @@
     return str.replace(HOLE, function (_, p) { var v = lookup(scope, p); return v == null || v === false ? '' : String(v); });
   }
   function attrVal(raw, scope) { var m = WHOLE.exec(raw); return m ? lookup(scope, m[1]) : (raw.indexOf('{{') > -1 ? interp(raw, scope) : raw); }
+  var BOOL = { selected: 1, checked: 1, disabled: 1, readonly: 1, multiple: 1, autoplay: 1, muted: 1, loop: 1, playsinline: 1, controls: 1, hidden: 1, required: 1, open: 1, autofocus: 1, novalidate: 1, default: 1, reversed: 1 };
   var MAP = { 'class': 'className', 'for': 'htmlFor', 'tabindex': 'tabIndex', 'readonly': 'readOnly', 'maxlength': 'maxLength', 'autoplay': 'autoPlay', 'playsinline': 'playsInline', 'autocomplete': 'autoComplete', 'contenteditable': 'contentEditable', 'crossorigin': 'crossOrigin', 'srcset': 'srcSet', 'colspan': 'colSpan', 'rowspan': 'rowSpan', 'inputmode': 'inputMode', 'enterkeyhint': 'enterKeyHint' };
 
   function build(nodes, scope, h) {
@@ -49,6 +50,7 @@
         var val = attrVal(at.value, scope);
         if (name.slice(0, 2) === 'on') { if (typeof val === 'function') props[name] = val; continue; }
         if (n.namespaceURI === 'http://www.w3.org/1999/xhtml') name = MAP[name] || name;
+        if (val === '' && BOOL[name.toLowerCase()]) val = true;
         if (name === 'style' && typeof val === 'string') { props.style = val; continue; }
         props[name] = val;
       }
