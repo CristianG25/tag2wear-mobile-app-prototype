@@ -54,7 +54,7 @@ a{color:#EE2448}a:hover{color:#C8143A}
 .abtn{position:absolute;left:68px;width:254px;height:54px;border-radius:27px;display:flex;align-items:center;justify-content:center;gap:12px;font:inherit;font-size:16.5px;font-weight:600;cursor:pointer;text-decoration:none;box-sizing:border-box;transition:transform .2s,box-shadow .2s}
 .abtn.pri{border:0;color:#FFFFFF;background:linear-gradient(90deg,#F128A8,#EE2448);box-shadow:0 8px 18px rgba(238,36,72,.28)}
 .abtn.sec{border:0;color:#1F1F1F;background:#FFFFFF;box-shadow:0 4px 14px rgba(80,60,30,.12)}
-.abtn:hover{transform:translateY(-1px)}.abtn:focus-visible{outline:3px solid #EE2448;outline-offset:3px}
+.abtn:hover{transform:translateY(-1px)}.mscrim{position:absolute;left:0;top:0;width:390px;height:744px;background:rgba(24,24,27,.38);display:flex;align-items:center;justify-content:center;z-index:30;animation:aIn .25s ease both}.mcard{width:310px;box-sizing:border-box;padding:16px;border-radius:24px;background:#FFFFFF;box-shadow:0 18px 40px rgba(0,0,0,.2)}.wproto{padding:22px 20px;border-radius:18px;background:#F3F1EE;border:1px solid #E6E1DA;text-align:center}.wpi{display:inline-flex;color:#1F1F1F}.wpt{margin:8px 0 4px;font-size:15px;font-weight:600;color:#1F1F1F}.wpd{margin:0;font-size:13px;line-height:1.5;color:#3A3A3F}.mok{margin-top:14px;width:100%;height:50px;border:0;border-radius:25px;font:inherit;font-size:16px;font-weight:600;color:#FFFFFF;background:linear-gradient(90deg,#F128A8,#EE2448);cursor:pointer}.mok:focus-visible{outline:3px solid #EE2448;outline-offset:3px}.abtn:focus-visible{outline:3px solid #EE2448;outline-offset:3px}
 .camf{position:absolute;left:34px;top:116px;width:322px;height:500px;border-radius:30px;padding:9px;box-sizing:border-box;background:linear-gradient(180deg,#EE2448,#F128A8);box-shadow:0 10px 26px rgba(238,36,72,.22)}
 .camin{position:relative;width:100%;height:100%;border-radius:22px;overflow:hidden;background:#1A1A1A}
 .cam{width:100%;height:100%;object-fit:cover;display:block}
@@ -65,7 +65,7 @@ a{color:#EE2448}a:hover{color:#C8143A}
 .added{position:absolute;left:0;width:390px;top:466px;margin:0;text-align:center;font-size:14px;color:#6B6B73}
 @media (prefers-reduced-motion: reduce){.target,.ast{animation:none}}
 .tabbar{z-index:5}
-</style>
+.tchk{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:linear-gradient(135deg,#F128A8,#EE2448);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(238,36,72,.45);animation:chkPop .45s cubic-bezier(.3,1.6,.5,1) both}.tchk path{stroke-dasharray:24;stroke-dashoffset:24;animation:chkDraw .35s .2s ease-out forwards}@keyframes chkPop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}@keyframes chkDraw{to{stroke-dashoffset:0}}</style>
 </helmet>
 <div style="width: 660px; height: 1000px; position: relative; overflow: hidden; background: #F2F2F3; font-family: Poppins, system-ui, sans-serif">
 <div style="position: absolute; left: 117px; top: 48px; width: 426px; height: 880px">
@@ -86,8 +86,8 @@ a{color:#EE2448}a:hover{color:#C8143A}
 </div></sc-if>
 <sc-if value="{{isScan}}" hint-placeholder-val="{{ false }}"><div class="ast">
 <div class="camf"><div class="camin"><video class="cam" src="images-2/853de453f8a914c5a3093a9cbeef8e88.mp4" autoplay muted playsinline onEnded="{{scanDone}}" aria-label="Camera view scanning the clothing tag"></video>
-<span class="target" aria-hidden="true"></span><p class="camhint">{{scanHint}}</p></div></div>
-<button type="button" class="abtn sec" style="top: 640px" onClick="{{manual}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#EE2448" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.2"></rect><rect x="14" y="4" width="6" height="6" rx="1.2"></rect><rect x="4" y="14" width="6" height="6" rx="1.2"></rect><path d="M14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 18v2"></path></svg>Manual scan</button>
+<span class="target" aria-hidden="true"><sc-if value="{{tagFound}}" hint-placeholder-val="{{ false }}"><span class="tchk"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span></sc-if></span><p class="camhint">{{scanHint}}</p></div></div>
+<button type="button" class="abtn sec" style="top: 640px" onClick="{{manual}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#EE2448" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.2"></rect><rect x="14" y="4" width="6" height="6" rx="1.2"></rect><rect x="4" y="14" width="6" height="6" rx="1.2"></rect><path d="M14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 18v2"></path></svg>Manual scan</button> <sc-if value="{{manOpen}}" hint-placeholder-val="{{ false }}"><div class="mscrim" role="dialog" aria-modal="true" aria-label="Manual scan"><div class="mcard"><div class="wproto"><span class="wpi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5"></path><circle cx="12" cy="7.8" r=".9" fill="currentColor"></circle></svg></span><p class="wpt">Prototype only</p><p class="wpd">This is where you could scan the tag&rsquo;s QR code yourself if the automatic scan doesn&rsquo;t find it.</p></div><button type="button" class="mok" onClick="{{manClose}}">Got it</button></div></div></sc-if>
 </div></sc-if>
 <sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}"><div class="ast">
 <p class="script big" style="top: 250px">Success!</p>
@@ -135,10 +135,10 @@ clearAccount() { try { localStorage.removeItem('t2w_account'); } catch (e) {} }
 clock() { const d = new Date(); return (d.getHours() % 12 || 12) + ':' + String(d.getMinutes()).padStart(2, '0'); }
 vals() {
 const st = this.state;
-const finish = () => { clearTimeout(this.ft); clearTimeout(this.ht); if (this.state.step !== 'scan') return; this.setState({ hint: 'Tag found' }); this.ft = setTimeout(() => this.setState({ step: 'done' }), 500); };
-return { isIntro: st.step === 'intro', isScan: st.step === 'scan', isDone: st.step === 'done', scanHint: st.hint,
+const finish = () => { clearTimeout(this.ft); clearTimeout(this.ht); if (this.state.step !== 'scan') return; this.setState({ hint: 'Tag found' }); this.ft = setTimeout(() => this.setState({ step: 'done' }), 1200); };
+return { isIntro: st.step === 'intro', isScan: st.step === 'scan', isDone: st.step === 'done', scanHint: st.hint, tagFound: st.hint === 'Tag found',
 startScan: () => { this.setState({ step: 'scan', hint: 'Looking for the tag' }); clearTimeout(this.ht); clearTimeout(this.ft); this.ht = setTimeout(() => this.setState({ hint: 'Reading the tag' }), 2600); this.ft = setTimeout(finish, 6200); },
-scanDone: () => finish(), manual: () => { clearTimeout(this.ft); clearTimeout(this.ht); this.setState({ step: 'done' }); },
+scanDone: () => { if (!this.state.manOpen) finish(); }, manual: () => { clearTimeout(this.ft); clearTimeout(this.ht); this.setState({ manOpen: true }); }, manOpen: !!st.manOpen, manClose: () => { this.setState({ manOpen: false, hint: 'Looking for the tag' }); clearTimeout(this.ht); clearTimeout(this.ft); this.ht = setTimeout(() => this.setState({ hint: 'Reading the tag' }), 2600); this.ft = setTimeout(finish, 6200); },
 again: () => { clearTimeout(this.ft); clearTimeout(this.ht); this.setState({ step: 'intro' }); },
 viewItem: () => { try { localStorage.setItem('t2w_item', 'smythe_blazer'); localStorage.setItem('t2w_from', 'Closet.dc.html'); } catch (e) {} } };
 }
