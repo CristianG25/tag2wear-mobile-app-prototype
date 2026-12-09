@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script>if(/[?&]preview/.test(location.search))document.documentElement.classList.add("pvw")</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tag2Wear Final Presentation (Class)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: the user's own Figma deck, unchanged in look, brought to life with motion.
+   IDEA: a keynote deck that plays itself, slide by slide.
+   PICTURE: the original slides, rebuilt at 1920x1080 with live text.
+   COLOUR and TYPE: Tag2Wear pink gradient, white Segoe-style type; light title and closing slides.
+   LAYOUT: fixed 16:9 stage scaled to the window, keyboard, click and swipe navigation. */
+:root{--pink:linear-gradient(112deg,#EE2348 0%,#EF2C6E 40%,#F0329A 78%,#F238A8 100%);--f:"Segoe UI Variable Display","Segoe UI","Open Sans",system-ui,sans-serif;--ease:cubic-bezier(.2,.75,.15,1)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#0c0b0c;overflow:hidden;font-family:var(--f);-webkit-font-smoothing:antialiased}
+.stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) scale(var(--s,.5));transform-origin:center;overflow:hidden;border-radius:56px;background:#f6f6f6}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s .7s;color:#fff}
+.slide.on{opacity:1;visibility:visible;transition:opacity .7s ease}
+.pk{background:linear-gradient(105deg,#EE2448 0%,#F035A0 25%,#EE2448 50%,#F128A8 75%,#EE2448 100%);background-size:300% 100%;animation:flow 16s ease-in-out infinite alternate}
+@keyframes flow{from{background-position:0% 50%}to{background-position:100% 50%}}
+.lt{background:#f6f6f6;color:#3a3a3a}
+.abs{position:absolute}
+.ctr{position:absolute;left:0;right:0;text-align:center}
+/* reveal */
+.a{opacity:0;transform:translateY(28px);filter:blur(8px);transition:opacity .9s var(--ease),transform 1.1s var(--ease),filter .9s var(--ease);transition-delay:var(--d,0s)}
+.a.z{transform:scale(.9)}.a.l{transform:translateX(-40px)}.a.r{transform:translateX(40px)}
+.on .a{opacity:1;transform:none;filter:none}
+.w{display:inline-block;opacity:0;transform:translateY(.45em);filter:blur(4px);transition:opacity .6s var(--ease),transform .7s var(--ease),filter .6s;transition-delay:calc(var(--d,0s) + var(--i)*24ms)}
+.on .w{opacity:1;transform:none;filter:none}
+/* type */
+h1,h2{font-weight:700;letter-spacing:-.5px}
+.big{font-size:100px;line-height:1.1}
+.body{font-size:37px;line-height:54px;font-weight:400;max-width:1180px;margin:0 auto}
+.logo{left:100px;top:913px;width:276px}
+.grad{background:linear-gradient(90deg,#F0358C 0%,#9A49D2 33%,#1E6FDB 62%,#C43BB4 100%);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:sheen 7s ease-in-out infinite alternate}
+@keyframes sheen{from{background-position:0 0}to{background-position:100% 0}}
+.ball{filter:drop-shadow(-12px 16px 12px rgba(80,10,120,.32));animation:roll 9s cubic-bezier(.45,0,.35,1) infinite}
+@keyframes roll{0%,100%{transform:translate(0,0) rotate(0)}40%{transform:translate(165px,165px) rotate(178deg)}46%{transform:translate(160px,160px) rotate(172deg)}80%{transform:translate(-40px,-40px) rotate(-43deg)}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-18px) rotate(-1.2deg)}}
+/* personas + ecosystem */
+.ico{position:absolute;width:320px;margin-left:-160px}
+.ico img{display:block;margin:0 auto}
+.ico span{display:block;text-align:center;font-size:40px;font-weight:600;white-space:nowrap;position:absolute;left:0;right:0;top:205px}.ico em{display:block;text-align:center;font-style:normal;font-size:28px;font-weight:400;opacity:.85;white-space:nowrap;position:absolute;left:-60px;right:-60px;top:262px}
+.eco path,.eco polyline{fill:none;stroke:rgba(255,255,255,.72);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.eco .ln{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s var(--ease);transition-delay:var(--d)}
+.on .eco .ln{stroke-dashoffset:0}
+.eco .hd{opacity:0;transition:opacity .4s;transition-delay:var(--d)}.on .eco .hd{opacity:1}
+.pill{position:absolute;translate:-50% -50%;background:#fff;color:#E8157A;box-shadow:0 6px 16px rgba(120,0,40,.18);font:500 21px/1 ui-monospace,"Cascadia Mono",Consolas,monospace;padding:12px 18px;border-radius:30px;white-space:nowrap}
+.on .pulse{animation:pulse 3.2s ease-in-out 2.2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+/* cards */
+.card{position:absolute;background:rgba(255,255,255,.17);border-radius:26px;box-shadow:0 18px 40px rgba(120,0,40,.10)}
+.card h3{font-size:41px;font-weight:700;text-align:center}
+.card li{list-style:none;text-align:center;font-size:23.5px;font-weight:600;line-height:62px;white-space:nowrap}
+.card ul{padding:0}
+.dim{transition:opacity 1s ease 1.9s,transform 1s ease 1.9s}
+.on .dim{opacity:.32}
+.hi{transition:background 1s ease 1.9s,transform 1s var(--ease) 1.9s}
+.on .hi{background:rgba(255,255,255,.26);transform:scale(1.04)}
+.cloud{position:absolute;inset:0;transform-origin:955px 534px;animation:spin 90s linear infinite;pointer-events:none}
+.p{position:absolute;border-radius:50%;background:#fff;opacity:0;box-shadow:0 0 6px rgba(255,255,255,.85);animation-name:tw,dr;animation-timing-function:ease-in-out,ease-in-out;animation-iteration-count:infinite,infinite;animation-direction:normal,alternate}
+@keyframes tw{0%,100%{opacity:0}50%{opacity:var(--o)}}
+@keyframes dr{from{transform:translate(0,0)}to{transform:translate(var(--dx),var(--dy))}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes sweep{from{transform:translate(0,0)}to{transform:translate(var(--tx,1100px),var(--ty,300px))}}
+.scr{position:absolute;width:284px;height:590px;border-radius:40px;overflow:hidden;background:#F7F5F2}
+.scr img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transform:translateY(18px) scale(.985);transition:opacity .8s ease,transform .9s var(--ease)}
+.scr img.on{opacity:1;transform:none}
+.scr+.scr img{transition-delay:.25s}
+.cta{position:relative;display:inline-flex;align-items:center;justify-content:center;width:420px;height:96px;border-radius:48px;background:#fff;color:#1F1F1F;font-size:32px;font-weight:600;text-decoration:none;box-shadow:0 14px 34px rgba(120,10,40,.28);transition:transform .25s,box-shadow .25s}
+@property --edge{syntax:'<angle>';initial-value:0deg;inherits:false}
+.cta::before{content:"";position:absolute;inset:-5px;border-radius:53px;padding:5px;background:conic-gradient(from var(--edge),rgba(255,255,255,0) 0deg,rgba(255,255,255,0) 200deg,#FFE3EE 260deg,#fff 300deg,#FFC2DA 330deg,rgba(255,255,255,0) 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:edge 2.2s linear infinite;filter:drop-shadow(0 0 10px #fff);pointer-events:none}
+.cta:hover{transform:translateY(-2px);box-shadow:0 0 0 2px rgba(255,255,255,.7),0 0 30px 4px rgba(255,255,255,.6),0 0 70px 10px rgba(255,190,215,.45),0 16px 40px rgba(120,10,40,.32)}
+.cta:focus-visible{outline:3px solid #fff;outline-offset:6px}
+@keyframes edge{to{--edge:360deg}}
+.step{position:absolute;top:500px;width:360px;margin-left:-20px;text-align:center}
+.step .dot{position:relative;width:120px;height:120px;margin:0 auto;border-radius:50%;background:transparent;box-shadow:0 0 0 5px rgba(255,255,255,.9);display:grid;place-items:center}
+.step .dot b{position:absolute;top:-8px;right:-8px;width:40px;height:40px;border-radius:50%;background:#fff;color:#E8157A;font-size:22px;line-height:40px}
+.step h3{font-size:34px;font-weight:700;margin-top:40px}
+.step p{font-size:23px;line-height:1.4;margin-top:12px;opacity:.95}
+.tc{padding:30px 40px;font-size:28px;line-height:1.35;height:100%;box-sizing:border-box;display:grid;grid-template-rows:auto 1fr;align-items:center}
+.tc span{display:block;font-size:18px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;opacity:.8;margin-bottom:8px}
+.card.hl{background:rgba(255,255,255,.26)}
+/* chrome */
+.bar{position:fixed;left:0;bottom:0;height:3px;background:linear-gradient(90deg,#EE2348,#F238A8);transition:width .6s var(--ease);z-index:5}
+.ui{position:fixed;right:18px;bottom:14px;display:flex;gap:8px;align-items:center;z-index:6;font:600 13px/1 system-ui,sans-serif;color:#cfcfcf}
+.ui button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:20px;cursor:pointer}
+.ui button:hover{background:rgba(255,255,255,.24)}.ui button:focus-visible{outline:2px solid #F0358C;outline-offset:2px}
+.hint{position:fixed;left:18px;bottom:16px;font:13px system-ui,sans-serif;color:#8d8a88;z-index:6;transition:opacity 1s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
+.pvw .ui,.pvw .hint,.pvw .bar{display:none!important}.pvw *,.pvw *::before,.pvw *::after{transition:none!important;animation-delay:0s!important}</style>
+</head>
+<body>
+<div class="stage" id="stage">
+
+<!-- 1 Title -->
+<section class="slide lt">
+  <img class="abs a l" style="--d:.2s;left:89px;top:120px;width:310px" src="img/harvard.png" alt="Harvard University">
+  <img class="abs" style="left:1150px;top:100px;width:770px" src="img/heart1_noball.jpg" alt="">
+  <img class="abs ball" style="left:1364px;top:569px;width:152px" src="img/ball.png" alt="">
+  <div class="abs" style="left:89px;top:430px">
+    <h1 class="a grad" style="--d:.45s;font-size:88px;font-weight:600;line-height:1.1;padding-bottom:22px;margin-bottom:-22px">Tag2Wear Project</h1>
+    <p class="a" style="--d:.7s;font-size:48px;font-weight:600;color:#3d3d3d;margin-top:12px;position:relative">Final Presentation</p>
+  </div>
+  <p class="abs a" style="--d:1s;left:89px;top:936px;font-size:21px;font-weight:700;color:#3a3a3a">CRISTIAN GRIGORESCU</p>
+  <p class="abs a" style="--d:1.15s;left:89px;top:980px;font-size:20px;font-weight:300;color:#6b6b6b">DGMD E-59 FALL 2026</p>
+</section>
+
+<!-- 10 Problem -->
+<section class="slide pk">
+  <h2 class="ctr big a" style="--d:.15s;top:285px">The Problem</h2>
+  <p class="ctr body words" style="--d:.5s;top:462px">Ever found yourself staring at your closet, wondering what to wear? You’re heading to an event, unsure of the right outfit. Will your partner coordinate? What about your friends? Is this still in style? Is it appropriate? Or how do I clean this? The uncertainty ends now.</p>
+  <img class="abs logo a" style="--d:2.2s" src="img/logo.svg" alt="tag2wear">
+</section>
+
+<!-- 11 Introducing -->
+<section class="slide pk">
+  <h2 class="ctr a" style="--d:.1s;top:100px;font-size:96px">Introducing</h2>
+  <p class="ctr a" style="--d:.35s;top:226px;font-size:36px;font-weight:400">The Tag2Wear mobile app</p>
+  <img class="abs a z" id="phones" style="--d:.6s;left:440px;top:300px;width:1200px;filter:drop-shadow(0 24px 30px rgba(110,0,45,.28))" src="img/phones.webp" alt="Tag2Wear splash, My Closet and Home screens">
+  <div class="a" style="--d:.9s;position:absolute;left:511px;top:356px;width:274px;height:410px;border-radius:40px 40px 0 0;overflow:hidden;pointer-events:none"><div class="cloud" id="cloud11" style="transform-origin:137px 290px;animation-duration:80s"></div></div>
+  <img class="abs logo a" style="--d:1.2s" src="img/logo.svg" alt="tag2wear">
+</section>
+
+<!-- What is Tag2Wear -->
+<section class="slide pk">
+  <h2 class="ctr big a" style="--d:.15s;top:285px">What</h2>
+  <p class="ctr body words" style="--d:.5s;top:462px">Imagine every garment carrying a smart tag from the manufacturer that gives it a digital identity. This way, manufacturers, retailers and consumers share the same information about each piece. The app is where consumers use it, with smart outfit recommendations from the clothes they already own.</p>
+  <img class="abs logo a" style="--d:1.6s" src="img/logo.svg" alt="tag2wear">
+</section>
+
+<!-- Why -->
+<section class="slide pk">
+  <h2 class="ctr big a" style="--d:.15s;top:225px">Why it matters</h2>
+  <p class="ctr body words" style="--d:.5s;top:402px;max-width:1500px">A closet full of clothes, and nothing to wear?<br>Tag2Wear makes apparel smart like never before. Users preview<br>outfits on their own AI-created avatar, get context-aware outfit picks<br>based on their schedule, weather and events, learn how to care for every piece,<br>track how often they wear each item, and build their digital <span style="white-space:nowrap">closet with a simple scan.</span><br><span style="white-space:nowrap">Tag2Wear challenges the status quo.</span></p>
+  <img class="abs logo a" style="--d:1.6s" src="img/logo.svg" alt="tag2wear">
+</section>
+
+<!-- 7 Ecosystem -->
+<section class="slide pk">
+  <h2 class="ctr big a" style="--d:.1s;top:70px">Ecosystem</h2>
+  <div class="abs" style="left:0;top:0;width:1920px;height:1080px;transform:translateY(150px)">
+  <svg class="abs eco" viewBox="0 0 1920 1080" width="1920" height="1080" style="left:0;top:0">
+    <path class="ln" pathLength="1" style="--d:.9s" d="M549 462 V250 Q549 221 578 221 H880"/>
+    <path class="ln" pathLength="1" style="--d:1.1s" d="M1369 485 V250 Q1369 221 1340 221 H1086"/>
+    <path class="ln" pathLength="1" style="--d:1.3s" d="M982 470 V318"/>
+    <polyline class="hd" style="--d:2s" points="870,211 880,221 870,231"/>
+    <polyline class="hd" style="--d:2s" points="539,452 549,462 559,452"/>
+    <polyline class="hd" style="--d:2.2s" points="1096,211 1086,221 1096,231"/>
+    <polyline class="hd" style="--d:2.2s" points="1359,475 1369,485 1379,475"/>
+    <polyline class="hd" style="--d:2.4s" points="972,328 982,318 992,328"/>
+    <polyline class="hd" style="--d:2.4s" points="972,460 982,470 992,460"/>
+  </svg>
+  <img class="abs a z pulse" style="--d:.35s;left:890px;top:160px;width:188px" src="img/cloud.png" alt="tag2wear cloud">
+  <div class="pill a" style="--d:1.9s;left:549px;top:352px">clothing catalog</div>
+  <div class="pill a" style="--d:2.1s;left:982px;top:397px">clothing information</div>
+  <div class="pill a" style="--d:2.3s;left:1369px;top:350px">relevance</div>
+  <div class="ico" style="left:547px;top:477px"><img src="img/factory.png" width="116" alt=""><span>Manufacturers</span><em>Tag the garment</em></div>
+  <div class="ico" style="left:982px;top:484px"><img src="img/store.png" width="132" alt=""><span>Retailers</span><em>Sell it</em></div>
+  <div class="ico" style="left:1371px;top:490px"><img src="img/person.png" width="102" alt=""><span>Consumers</span><em>Bring it to life in the app</em></div>
+  </div>
+</section>
+
+<!-- 9 Scope -->
+<section class="slide pk">
+  <h2 class="ctr a" style="--d:.1s;top:100px;font-size:96px">Project Scope</h2>
+  <div class="a" style="--d:.35s"><div class="card dim" style="left:364px;top:358px;width:368px;height:366px;text-align:center"><img src="img/factory.png" width="116" style="display:block;margin:62px auto 0" alt=""><h3 style="margin-top:72px">Manufacturers</h3></div></div>
+  <div class="a" style="--d:.5s"><div class="card dim" style="left:778px;top:358px;width:368px;height:366px;text-align:center"><img src="img/store.png" width="132" style="display:block;margin:62px auto 0" alt=""><h3 style="margin-top:68px">Retailers</h3></div></div>
+  <div class="a" style="--d:.65s"><div class="card hi" style="left:1190px;top:358px;width:368px;height:366px;text-align:center"><img src="img/person.png" width="102" style="display:block;margin:72px auto 0" alt=""><h3 style="margin-top:62px">Consumers</h3></div></div>
+</section>
+
+<!-- Process -->
+<section class="slide pk">
+  <h2 class="ctr a" style="--d:.1s;top:100px;font-size:96px">How I got here</h2>
+  <svg class="abs eco" viewBox="0 0 1920 1080" width="1920" height="1080" style="left:0;top:0"><path class="ln" pathLength="1" style="--d:.5s;transition-duration:2.4s" d="M432 560 H688 M832 560 H1088 M1232 560 H1488"/></svg>
+  <div class="step a z" style="--d:0.60s;left:200px"><div class="dot"><svg viewBox="0 0 76 80" width="66" height="70" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18h34a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6H30l-10 8v-8h-6a6 6 0 0 1-6-6V24a6 6 0 0 1 6-6z"/><path d="M58 30h4a6 6 0 0 1 6 6v16a6 6 0 0 1-6 6h-4v7l-9-7H38"/></svg><b>1</b></div><h3>Interviewed 3 users</h3><p>Ana, Sachi and Ada on how they choose what to wear</p></div>
+  <div class="step a z" style="--d:1.15s;left:600px"><div class="dot"><svg viewBox="0 0 76 80" width="66" height="70" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M38 12a20 20 0 0 0-12 36c3 2 4 5 4 8v4h16v-4c0-3 1-6 4-8a20 20 0 0 0-12-36z"/><path d="M31 68h14M33 75h10"/></svg><b>2</b></div><h3>Tested the hypothesis</h3><p>Confirmed that choosing outfits is a daily struggle</p></div>
+  <div class="step a z" style="--d:1.70s;left:1000px"><div class="dot"><svg viewBox="0 0 76 80" width="66" height="70" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="14" width="22" height="22" rx="4"/><rect x="42" y="14" width="22" height="22" rx="4"/><rect x="12" y="44" width="22" height="22" rx="4"/><rect x="42" y="44" width="22" height="22" rx="4"/><path d="M47 55l5 5 9-11"/></svg><b>3</b></div><h3>Generated ideas</h3><p>Five directions, then one: Dressed for your day</p></div>
+  <div class="step a z" style="--d:2.25s;left:1400px"><div class="dot"><svg viewBox="0 0 76 80" width="66" height="70" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="22" y="8" width="32" height="62" rx="7"/><path d="M33 15h10"/><path d="M30 44l6 6 11-13"/></svg><b>4</b></div><h3>Tested the prototype</h3><p>Back with the same users on the clickable app</p></div>
+</section>
+
+<section class="slide pk">
+  <h2 class="ctr a" style="--d:.1s;top:100px;font-size:96px">What users changed</h2>
+  <p class="ctr a" style="--d:.3s;top:286px;font-size:28px;font-weight:600;opacity:.9"><span style="display:inline-block;width:600px;margin-right:120px">What I heard</span><span style="display:inline-block;width:600px">What I changed</span></p>
+  <div class="card a l" style="--d:0.50s;left:300px;top:350px;width:600px;height:200px"><div class="tc"><span>Ada and Sachi</span>They dress for their day based on weather, work meetings and activities for the day</div></div>
+  <svg class="abs a" style="--d:0.70s;left:925px;top:420px" width="70" height="60" viewBox="0 0 70 60" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 30h54M42 12l18 18-18 18"/></svg>
+  <div class="card hl a r" style="--d:0.80s;left:1020px;top:350px;width:600px;height:200px"><div class="tc"><span>App Home page</span>Browse by look became Dress for your day on the app homepage</div></div>
+  <div class="card a l" style="--d:1.00s;left:300px;top:570px;width:600px;height:200px"><div class="tc"><span>Ana</span>Cuts off her tags, then can&rsquo;t tell how to care for the piece</div></div>
+  <svg class="abs a" style="--d:1.20s;left:925px;top:640px" width="70" height="60" viewBox="0 0 70 60" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 30h54M42 12l18 18-18 18"/></svg>
+  <div class="card hl a r" style="--d:1.30s;left:1020px;top:570px;width:600px;height:200px"><div class="tc"><span>Item details page</span>Added a Care tab with simple washing instructions and nearby dry cleaners</div></div>
+  <div class="card a l" style="--d:1.50s;left:300px;top:790px;width:600px;height:200px"><div class="tc"><span>Ada</span>Wants an easy way to resell clothes she no longer wears</div></div>
+  <svg class="abs a" style="--d:1.70s;left:925px;top:860px" width="70" height="60" viewBox="0 0 70 60" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 30h54M42 12l18 18-18 18"/></svg>
+  <div class="card hl a r" style="--d:1.80s;left:1020px;top:790px;width:600px;height:200px"><div class="tc"><span>Item details page</span>Added a sale function: Facebook Marketplace, eBay, Poshmark</div></div>
+</section>
+
+<!-- Next -->
+<section class="slide pk">
+  <h2 class="ctr big a" style="--d:.15s;top:110px">What&rsquo;s next</h2>
+  <p class="ctr a" style="--d:.35s;top:265px;font-size:32px;font-weight:400;opacity:.9">Features I&rsquo;d build after this class</p>
+  <div class="card a" style="--d:.6s;left:290px;top:360px;width:640px;height:230px"><div class="tc"><span>Style around a piece</span>Planning for a party or event? Just pick one piece from your closet and the app will match the rest</div></div>
+  <div class="card a" style="--d:.8s;left:990px;top:360px;width:640px;height:230px"><div class="tc"><span>Trip packing</span>The app can help you plan for a trip with items from your digital closet</div></div>
+  <div class="card a" style="--d:1s;left:290px;top:620px;width:640px;height:230px"><div class="tc"><span>Shop the gap</span>Find the one or two pieces that would work with the most items</div></div>
+  <div class="card a" style="--d:1.2s;left:990px;top:620px;width:640px;height:230px"><div class="tc"><span>Partner dashboard</span>Post-sale insights for manufacturers and retailers</div></div>
+  <img class="abs logo a" style="--d:1.5s" src="img/logo.svg" alt="tag2wear">
+</section>
+
+<!-- 12 Prototype -->
+<section class="slide pk">
+  <div class="cloud" id="cloud12"></div>
+  <h2 class="ctr big a" style="--d:.15s;top:330px">See it in action</h2>
+  <p class="ctr a" style="--d:.4s;top:476px;font-size:36px;font-weight:400">Try the Tag2Wear prototype</p>
+  <div class="ctr a" style="--d:.7s;top:600px"><a class="cta" href="https://cristiang25.github.io/tag2wear-mobile-app-prototype/" target="_blank" rel="noopener">See prototype</a></div>
+  <img class="abs a" style="--d:.05s;left:822px;top:120px;width:276px" src="img/logo.svg" alt="tag2wear">
+</section>
+
+<!-- 12 Thank you -->
+<section class="slide lt" style="background:#f2f2f2">
+  <h2 class="abs a grad" style="--d:.2s;left:244px;top:480px;font-size:88px;font-weight:600;padding-bottom:22px">Thank you!</h2>
+  <img class="abs a z" style="--d:.45s;left:1290px;top:315px;width:440px" src="img/heart2.jpg" alt="">
+</section>
+
+</div>
+<div class="bar" id="bar"></div>
+<p class="hint" id="hint">Use ← → or click to move through the slides</p>
+<div class="ui"><span id="ct"></span><button id="pv" aria-label="Previous slide">‹</button><button id="nx" aria-label="Next slide">›</button><button id="fs" aria-label="Full screen">⤢</button></div>
+
+<script>
+{
+const SHORT=false,HIDE=[],S=[...document.querySelectorAll('.slide')].filter((x,i)=>!(SHORT&&HIDE.includes(i))),st=document.getElementById('stage'),bar=document.getElementById('bar'),ct=document.getElementById('ct');
+// split body paragraphs into words
+document.querySelectorAll('.words').forEach(p=>{let i=0;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(t);return}const s=document.createElement('span');s.className='w';s.style.setProperty('--i',i++);s.textContent=t;f.append(s)});c.replaceWith(f)}else walk(c)})};walk(p)});
+// stagger list items
+document.querySelectorAll('.list').forEach(u=>{const b=+u.dataset.d;[...u.children].forEach((li,k)=>{li.classList.add('a');li.style.setProperty('--d',(b+k*.12)+'s')})});
+// sparkles on product brief, like the app splash screen
+for(const id of ['cloud2','cloud12']){const c=document.getElementById(id);if(!c)continue;const R=(a,b)=>a+Math.random()*(b-a),T=(a,b,m)=>{const u=Math.random(),f=(m-a)/(b-a);return u<f?a+Math.sqrt(u*(b-a)*(m-a)):b-Math.sqrt((1-u)*(b-a)*(b-m))};let h='';
+for(let i=0;i<240;i++){const g=R(0,Math.PI*2),r=T(80,620,360),x=955+Math.cos(g)*r*1.55,y=534+Math.sin(g)*r*.95,sz=[2.5,3,3,4,4,5,6][Math.floor(Math.random()*7)],o=R(.45,1).toFixed(2),tw=R(1.4,3.4).toFixed(2),dl=(-R(0,4)).toFixed(2),dr=R(2.8,5.5).toFixed(2);
+h+=`<div class="p" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;width:${sz}px;height:${sz}px;--o:${o};--dx:${R(-30,30).toFixed(1)}px;--dy:${R(-34,16).toFixed(1)}px;animation-duration:${tw}s,${dr}s;animation-delay:${dl}s,${dl}s"></div>`}
+c.innerHTML=h}
+// cycle app screens on the Introducing slide
+const scrs=[...document.querySelectorAll('.scr')];let ph=0,phT=null;
+const phSet=k=>{ph=k;scrs.forEach(d=>[...d.children].forEach((im,i)=>im.classList.toggle('on',i===k)))};
+const phRun=on=>{clearInterval(phT);phSet(0);if(on)phT=setInterval(()=>phSet((ph+1)%3),3200)};
+// twinkling sparkles on the splash screen phone
+{const c=document.getElementById('cloud11');if(c){let h='';const R=(a,b)=>a+Math.random()*(b-a);
+for(let i=0;i<70;i++){const g=R(0,Math.PI*2),r=R(20,230),x=137+Math.cos(g)*r*.75,y=290+Math.sin(g)*r,sz=[1.5,2,2,2.5,3,3.5][Math.floor(Math.random()*6)];
+h+=`<div class="p" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;width:${sz}px;height:${sz}px;--o:${R(.45,1).toFixed(2)};--dx:${R(-14,14).toFixed(1)}px;--dy:${R(-16,8).toFixed(1)}px;animation-duration:${R(1.4,3.4).toFixed(2)}s,${R(2.8,5.5).toFixed(2)}s;animation-delay:${(-R(0,4)).toFixed(2)}s,${(-R(0,4)).toFixed(2)}s"></div>`}
+c.innerHTML=h}}
+if(true){const eco=document.querySelector('.eco').closest('.slide');eco.querySelectorAll(':scope > .ico').forEach((d,k)=>{d.classList.add('a','z');d.style.setProperty('--d',(.4+k*.2)+'s')})}
+let cur=-1;
+
+const fit=()=>st.style.setProperty('--s',Math.min(innerWidth/1920,innerHeight/1080));
+const go=n=>{n=Math.max(0,Math.min(S.length-1,n));if(n===cur)return;if(cur>=0)S[cur].classList.remove('on');cur=n;void S[n].offsetWidth;S[n].classList.add('on');phRun(S[n].contains(document.getElementById('phones')));bar.style.width=((n+1)/S.length*100)+'%';ct.textContent=(n+1)+' / '+S.length;try{history.replaceState(null,'',(SHORT?'#short-s':'#s')+(n+1))}catch(e){}};
+const start=()=>{const m=location.hash.match(/^#(?:short-)?s(\d+)$/);return m?+m[1]-1:0};
+addEventListener('resize',fit);fit();go(start());
+addEventListener('hashchange',()=>go(start()));
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(cur+1)}else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(cur-1)}else if(e.key==='Home')go(0);else if(e.key==='End')go(S.length-1);else if(e.key==='f'||e.key==='F')full()});
+st.addEventListener('click',e=>{if(e.target.closest('a'))return;go(cur+(e.clientX<innerWidth*.3?-1:1))});
+document.getElementById('pv').onclick=()=>go(cur-1);document.getElementById('nx').onclick=()=>go(cur+1);
+const full=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+document.getElementById('fs').onclick=full;
+let x0=null;addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(cur+(dx<0?1:-1));x0=null});
+setTimeout(()=>document.getElementById('hint').style.opacity=0,6000);
+}
+</script>
+</body>
+</html>

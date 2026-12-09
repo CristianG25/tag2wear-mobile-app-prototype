@@ -2,7 +2,7 @@
 (function () {
   document.write('<script src="./preact.min.js"><\/script>');
   var st = document.createElement('style');
-  st.textContent = 'x-dc{display:none!important}html,body{width:100%!important;height:100%!important;margin:0!important;overflow:hidden!important}#dc-stage{position:absolute;left:0;top:0;transform-origin:0 0}';
+  st.textContent = 'x-dc{display:none!important}html,body{width:100%!important;height:100%!important;margin:0!important;overflow:hidden!important}#dc-stage{position:absolute;left:0;top:0;transform-origin:0 0}#dc-pres{position:fixed;left:20px;top:20px;z-index:50;display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;background:linear-gradient(90deg,#F128A8,#EE2448);color:#fff;font:600 14px/1 Poppins,system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 16px rgba(238,36,72,.3)}#dc-pres:hover{filter:brightness(1.06)}#dc-pres:focus-visible{outline:3px solid #1F1F1F;outline-offset:3px}';
   document.head.appendChild(st);
 
   var HOLE = /\{\{\s*([^}]*?)\s*\}\}/g, WHOLE = /^\s*\{\{\s*([^}]*?)\s*\}\}\s*$/;
@@ -87,5 +87,10 @@
     document.documentElement.style.background = '#f2f2f3';
     P.render(h(Comp, props), stage);
     fit(); addEventListener('resize', fit);
+    var cls = document.createElement('a');
+    cls.href = 'presentation/index.html'; cls.target = '_blank'; cls.rel = 'noopener';
+    cls.id = 'dc-pres';
+    cls.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg><span>View class presentation</span>';
+    document.body.appendChild(cls);
   });
 })();
